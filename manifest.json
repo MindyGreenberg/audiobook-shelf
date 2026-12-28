@@ -1,6 +1,6 @@
 {
-  "name": "Mindy's Audiobook Shelf",
-  "short_name": "Audiobook Shelf",
+  "name": "Mindy's Audiobook Hub",
+  "short_name": "Audiobook Hub",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#FAF6F0",

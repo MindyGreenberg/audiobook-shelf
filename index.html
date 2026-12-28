@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Mindy's Audiobook Shelf</title>
+  <title>Mindy's Audiobook Hub</title>
   <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d6.png" />
   <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d6.png" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-  <!-- Mindy's Audiobook Shelf — Banner-Free GitHub Pages Shell (Zero Hardcoded Book Data) -->
+  <!-- Mindy's Audiobook Hub — Banner-Free GitHub Pages Shell (Zero Hardcoded Book Data) -->
   <style>
     :root {
       --bg-page: #F8F3E9;
@@ -278,7 +278,7 @@
   </style>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Audiobook Shelf" />
+  <meta name="apple-mobile-web-app-title" content="Audiobook Hub" />
   <meta name="theme-color" content="#FAF6F0" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -310,11 +310,11 @@
         </div>
         <div class="min-w-0">
           <h1 class="font-display text-lg sm:text-xl font-bold leading-tight tracking-tight truncate" style="color: var(--ink-primary);">
-            Mindy's Audiobook Shelf
+            Mindy's Audiobook Hub
           </h1>
           <p class="text-xs flex items-center gap-1.5 truncate" style="color: var(--ink-muted);">
             <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background: var(--secondary);"></span>
-            <span id="syncLabel" class="truncate">Syncing shelf...</span>
+            <span id="syncLabel" class="truncate">Syncing...</span>
           </p>
         </div>
       </div>
@@ -369,13 +369,81 @@
          ============================================================ -->
     <section id="tab-pulse" class="space-y-6">
 
-      <div class="space-y-1">
-        <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
-          What I'm listening to right now, what's borrowed and ready on my Libby shelf, and my rated favorites.
-        </p>
+      <!-- Collapsible Quick Guide (Collapsed by Default, Palette-Matched Icon) -->
+      <div class="app-card overflow-hidden">
+        <button type="button" id="quickGuideToggle" onclick="toggleQuickGuide()" aria-expanded="false" aria-controls="quickGuideBody"
+                class="w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-left cursor-pointer"
+                style="background: var(--bg-surface);">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
+                  style="background: var(--accent-soft); border: 1px solid var(--border-card);" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="9" stroke="#B85A3A" stroke-width="1.8" />
+                <polygon points="15.8,8.2 13.7,13.7 8.2,15.8 10.3,10.3" fill="#3E6656" />
+                <circle cx="12" cy="12" r="1.4" fill="#FFFDF8" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <span class="font-display font-bold text-sm sm:text-base" style="color: var(--ink-primary);">New here? Quick Guide</span>
+              <span class="hidden sm:inline text-xs ml-2" style="color: var(--ink-muted);">How AI predictions, Libby picks &amp; ratings work</span>
+            </div>
+          </div>
+          <span id="quickGuideChevron" class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0"
+                style="background: var(--bg-surface-soft); color: var(--accent-ink); border: 1px solid var(--border-card);">
+            Show ▾
+          </span>
+        </button>
+
+        <div id="quickGuideBody" class="hidden px-4 sm:px-5 pb-4 sm:pb-5 pt-3 divider-rule space-y-3.5 text-xs sm:text-[13.5px] leading-relaxed"
+             style="color: var(--ink-secondary); background: var(--bg-surface);">
+          <ul class="space-y-2.5 list-none m-0 p-0">
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-0.5">🎧</span>
+              <span>
+                <strong style="color: var(--ink-primary);">Now Listening &amp; Predictions:</strong>
+                See what I'm listening to right now plus what's borrowed and ready next. The
+                <strong style="color: var(--secondary-ink);">X/10 Match</strong> badge is a prediction from my
+                <strong style="color: var(--ink-primary);">AI Reading Analyst</strong> — trained on my taste profile
+                across hundreds of listens (what makes me binge a book vs. DNF it, like pacing, banter, world-building,
+                and favorite narrators). Once I finish or DNF a book, I log my own score and it moves to History.
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-0.5">✨</span>
+              <span>
+                <strong style="color: var(--ink-primary);">Find Next:</strong>
+                Browse by mood across my <strong style="color: var(--ink-primary);">Libby Holds &amp; Wishlist</strong>,
+                plus <strong style="color: var(--secondary-ink);">Fresh Picks</strong> hand-selected by my AI Reading Analyst
+                to match my taste profile.
+              </span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="shrink-0 mt-0.5">📖</span>
+              <span>
+                <strong style="color: var(--ink-primary);">History (Best spot for friends hunting for a great listen!):</strong>
+                Recent books compare the AI's <strong style="color: var(--ink-primary);">Predicted Match</strong> side-by-side
+                with my <strong style="color: var(--ink-primary);">Actual 1–10 score</strong> and quick takeaway.
+                Filter by rating or mood category — or jump right in:
+              </span>
+            </li>
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1 pl-0 sm:pl-6">
+            <button type="button" onclick="jumpToHistory('all', 'newest')"
+                    class="min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+                    style="background: var(--bg-surface-soft); color: var(--ink-primary); border: 1px solid var(--border-strong);">
+              🕒 Browse Recent Listens →
+            </button>
+            <button type="button" onclick="jumpToHistory('top', 'rating')"
+                    class="min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+                    style="background: var(--secondary-soft); color: var(--secondary-ink); border: 1px solid var(--secondary);">
+              🏆 Mindy's 9–10/10 All-Time Favorites →
+            </button>
+          </div>
+        </div>
       </div>
 
-      <!-- Clean Split Shelf: Currently Listening Spotlight + Borrowed & Ready Section -->
+      <!-- Clean Split Queue: Currently Listening Spotlight + Borrowed & Ready Section -->
       <div id="heroGrid" class="space-y-7">
         <!-- Rendered by JS -->
       </div>
@@ -392,7 +460,7 @@
             What are you in the mood to listen to next?
           </h2>
           <p class="text-xs sm:text-sm mt-1" style="color: var(--ink-secondary);">
-            Browse by mood across my Libby holds, wishlist, and curated fresh picks.
+            Browse by mood across my Libby holds, wishlist, and fresh picks from my AI Reading Analyst.
           </p>
         </div>
         <button type="button" onclick="surpriseMe()"
@@ -451,7 +519,6 @@
               <option value="Berkeley">🏛️ Berkeley</option>
               <option value="Long Beach">🏛️ Long Beach</option>
               <option value="NCDL">🏛️ NCDL</option>
-              <option value="Libby">🏛️ Libby</option>
             </select>
 
             <select id="filterSort" onchange="renderRadar()"
@@ -810,6 +877,30 @@
       }
     }
 
+    function toggleQuickGuide() {
+      const body = document.getElementById("quickGuideBody");
+      const btn = document.getElementById("quickGuideToggle");
+      const chev = document.getElementById("quickGuideChevron");
+      if (!body || !btn) return;
+      const isOpening = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !isOpening);
+      btn.setAttribute("aria-expanded", isOpening ? "true" : "false");
+      if (chev) chev.textContent = isOpening ? "Hide ▴" : "Show ▾";
+    }
+
+    function jumpToHistory(tier, sortVal) {
+      historyTier = tier || "all";
+      historyMood = "all";
+      historyLimit = 30;
+      const searchEl = document.getElementById("historySearch");
+      if (searchEl) searchEl.value = "";
+      const sortEl = document.getElementById("historySort");
+      if (sortEl) sortEl.value = sortVal || "newest";
+      syncHistoryControls();
+      renderHistory();
+      switchTab("history");
+    }
+
     function showBanner(msg) {
       document.getElementById("statusBannerText").textContent = msg;
       document.getElementById("statusBannerWrap").classList.remove("hidden");
@@ -1164,11 +1255,11 @@
 
       postApi("swapCurrentAndOnDeck", { current: APP_DATA.current, onDeck: APP_DATA.onDeck })
         .catch(function (err) {
-          showBanner("Could not sync shelf removal: " + (err && err.message ? err.message : "please try again"));
+          showBanner("Could not sync removal: " + (err && err.message ? err.message : "please try again"));
         });
 
       renderHero();
-      showBanner(`Removed "${removed.title}" from your shelf.`);
+      showBanner(`Removed "${removed.title}" from Borrowed & Ready.`);
     }
 
     function renderOutcomeDrawer() {
@@ -1301,7 +1392,7 @@
       `;
     }
 
-    // ==================== TAB 1: NOW LISTENING (SPLIT SHELF) ====================
+    // ==================== TAB 1: NOW LISTENING (SPLIT QUEUE) ====================
     let isInitialLiveSync = false;
 
     function renderHero() {
@@ -1315,7 +1406,7 @@
         grid.innerHTML = `
           <article class="hero-card p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-2">
             <div class="text-2xl">📚</div>
-            <h2 class="font-display text-lg sm:text-xl font-bold" style="color: var(--ink-primary);">Syncing your shelf...</h2>
+            <h2 class="font-display text-lg sm:text-xl font-bold" style="color: var(--ink-primary);">Syncing your hub...</h2>
             <p class="text-xs sm:text-sm" style="color: var(--ink-secondary);">Loading your latest Libby &amp; listening log.</p>
           </article>
         `;
@@ -1341,7 +1432,7 @@
       const borrowedSectionHtml = deckList.length ? `
         <div class="space-y-3">
           <h2 class="font-display text-xl sm:text-2xl font-bold leading-tight" style="color: var(--ink-primary);">
-            📚 Borrowed &amp; Ready on My Shelf (${deckList.length})
+            📚 Borrowed &amp; Ready (${deckList.length})
           </h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${deckList.map((d, idx) => `
@@ -1350,7 +1441,7 @@
                   <div class="flex items-center justify-between gap-2 flex-wrap">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold stamp-badge"
                           style="background: var(--secondary-soft); color: var(--secondary-ink); border: 1px solid var(--secondary);">
-                      ✨ On Shelf · Ready to Go
+                      ✨ Borrowed · Ready to Go
                     </span>
                     ${renderMatchPill(d.matchScore)}
                   </div>
@@ -1384,7 +1475,7 @@
                               style="background: var(--btn-complete-active); color: #FFFFFF;">
                         🎧 Start Listening
                       </button>
-                      <button type="button" onclick="removeFromShelf(${idx})" title="Remove from shelf"
+                      <button type="button" onclick="removeFromShelf(${idx})" title="Remove from Borrowed & Ready"
                               class="px-2.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
                               style="background: var(--bg-surface); color: var(--ink-muted); border: 1px solid var(--border-subtle);">
                         ✕
@@ -1399,7 +1490,7 @@
       ` : (IS_VIEW_ONLY ? "" : `
         <div class="space-y-3">
           <h2 class="font-display text-xl sm:text-2xl font-bold leading-tight" style="color: var(--ink-primary);">
-            📚 Borrowed &amp; Ready on My Shelf
+            📚 Borrowed &amp; Ready
           </h2>
           <article class="deck-card p-6 flex flex-col items-center justify-center text-center gap-3">
             <div class="text-3xl">📚</div>
@@ -1421,7 +1512,7 @@
             <article class="hero-card p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3">
               <div class="text-3xl">🎧</div>
               <h3 class="font-display text-xl sm:text-2xl font-bold" style="color: var(--ink-primary);">${IS_VIEW_ONLY ? "Between listens right now" : "Ready for your next listen"}</h3>
-              <p class="text-sm max-w-md" style="color: var(--ink-secondary);">${IS_VIEW_ONLY ? "Browse Find Next for upcoming Libby picks, or check out Listening History." : "Open <strong>✨ Find Next</strong> and tap <strong>🎧 Start</strong> on any book to put it on your shelf."}</p>
+              <p class="text-sm max-w-md" style="color: var(--ink-secondary);">${IS_VIEW_ONLY ? "Browse Find Next for upcoming Libby picks, or check out Listening History." : "Open <strong>✨ Find Next</strong> and tap <strong>🎧 Start</strong> on any book to start listening."}</p>
               <div class="flex items-center gap-2 flex-wrap justify-center pt-1">
                 <button onclick="jumpToRadar('all')" class="min-h-[40px] px-5 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background: var(--btn-complete-active); color: #FFFFFF;">
                   ✨ Find Next →
@@ -2401,7 +2492,7 @@
         })
         .catch(function (err) {
           isInitialLiveSync = false;
-          apiLoadError = err && err.message ? err.message : "Could not load shelf data.";
+          apiLoadError = err && err.message ? err.message : "Could not load audiobook data.";
           if (syncEl) syncEl.textContent = "Sync pending";
           renderAll();
         });
@@ -2421,7 +2512,7 @@
       const syncEl = document.getElementById("syncLabel");
       if (syncEl) {
         if (isInitialLiveSync) {
-          syncEl.textContent = "Syncing shelf...";
+          syncEl.textContent = "Syncing...";
         } else if (apiLoadError) {
           syncEl.textContent = "Sync pending";
         } else {
