@@ -309,10 +309,8 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="font-display text-lg sm:text-xl font-bold leading-tight tracking-tight truncate flex items-center gap-2" style="color: var(--ink-primary);">
-            <span class="truncate">Mindy's Audiobook Shelf</span>
-            <span id="viewOnlyBadge" class="hidden text-[10px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0"
-                  style="background: var(--gold-soft); color: var(--gold-ink); border: 1px solid var(--note-border);">👀 View Only</span>
+          <h1 class="font-display text-lg sm:text-xl font-bold leading-tight tracking-tight truncate" style="color: var(--ink-primary);">
+            Mindy's Audiobook Shelf
           </h1>
           <p class="text-xs flex items-center gap-1.5 truncate" style="color: var(--ink-muted);">
             <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background: var(--secondary);"></span>
@@ -321,15 +319,15 @@
         </div>
       </div>
 
-      <!-- Right Controls: Desktop Tabs + Dark Mode Toggle -->
+      <!-- Right Controls: Desktop Tabs + Edit Lock + Dark Mode Toggle -->
       <div class="flex items-center gap-2 shrink-0">
         <nav class="hidden md:flex items-center gap-1 p-1 rounded-full border shrink-0"
              style="background: var(--bg-surface); border-color: var(--border-card);">
           <button onclick="switchTab('pulse')" id="nav-pulse" class="tab-btn active px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap cursor-pointer">
-            🏠 Home
+            🎧 Now Listening
           </button>
           <button onclick="switchTab('radar')" id="nav-radar" class="tab-btn px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap cursor-pointer">
-            📚 Libby <span id="navRadarCount" class="opacity-80 text-xs ml-0.5"></span>
+            ✨ Find Next <span id="navRadarCount" class="opacity-80 text-xs ml-0.5"></span>
           </button>
           <button onclick="switchTab('sequels')" id="nav-sequels" class="tab-btn px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap cursor-pointer">
             📅 Sequels <span id="navSequelsCount" class="opacity-80 text-xs ml-0.5"></span>
@@ -367,133 +365,60 @@
   <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-28 md:pb-12 space-y-7">
 
     <!-- ============================================================
-         TAB 1: HOME
+         TAB 1: NOW LISTENING
          ============================================================ -->
     <section id="tab-pulse" class="space-y-6">
 
-      <!-- Unified Spotlight Row: Currently Listening + On Deck -->
-      <div id="heroGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+      <div class="space-y-1">
+        <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">
+          What I'm listening to right now, what's borrowed and ready on my Libby shelf, and my rated favorites.
+        </p>
+      </div>
+
+      <!-- Clean Split Shelf: Currently Listening Spotlight + Borrowed & Ready Section -->
+      <div id="heroGrid" class="space-y-7">
         <!-- Rendered by JS -->
-      </div>
-
-      <!-- Compact Stats Strip -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-        <div class="app-card px-4 py-3 flex items-center justify-between">
-          <div>
-            <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Logged</div>
-            <div id="statLogged" class="font-display text-2xl font-bold mt-0.5" style="color: var(--ink-primary);">—</div>
-          </div>
-          <span class="text-2xl opacity-85">🎧</span>
-        </div>
-        <button onclick="jumpToRadar('wishlist')" class="app-card app-card-hover px-4 py-3 flex items-center justify-between text-left cursor-pointer">
-          <div>
-            <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Wishlist</div>
-            <div id="statWishlist" class="font-display text-2xl font-bold mt-0.5" style="color: var(--accent-ink);">—</div>
-          </div>
-          <span class="text-2xl opacity-85">💛</span>
-        </button>
-        <button onclick="jumpToRadar('hold')" class="app-card app-card-hover px-4 py-3 flex items-center justify-between text-left cursor-pointer">
-          <div>
-            <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Holds</div>
-            <div id="statHolds" class="font-display text-2xl font-bold mt-0.5" style="color: var(--secondary-ink);">—</div>
-          </div>
-          <span class="text-2xl opacity-85">📌</span>
-        </button>
-        <button onclick="switchTab('sequels')" class="app-card app-card-hover px-4 py-3 flex items-center justify-between text-left cursor-pointer">
-          <div>
-            <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">2027 Sequels</div>
-            <div id="statSequels" class="font-display text-2xl font-bold mt-0.5" style="color: var(--gold-ink);">—</div>
-          </div>
-          <span class="text-2xl opacity-85">🗓️</span>
-        </button>
-      </div>
-
-      <!-- ==================== MOOD PICKER ==================== -->
-      <div class="space-y-4">
-        <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight" style="color: var(--ink-primary);">
-          What are you in the mood to listen to next?
-        </h2>
-
-        <!-- 6 Mood Category Cards -->
-        <div id="moodGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <!-- Rendered by JS -->
-        </div>
-
-        <!-- Mood Suggestions Shelf -->
-        <div id="moodResultsPanel" class="app-card p-4 sm:p-6 space-y-4">
-          <div class="flex flex-col gap-3.5 pb-3.5 divider-rule">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span id="selectedMoodIcon" class="text-2xl">✨</span>
-                  <h3 id="selectedMoodTitle" class="font-display text-xl sm:text-2xl font-bold" style="color: var(--ink-primary);">
-                    Fast, Fun &amp; Witty
-                  </h3>
-                  <span id="selectedMoodCount" class="text-xs font-bold px-2.5 py-0.5 rounded-full"
-                        style="background: var(--accent-soft); color: var(--accent-ink);">8 in Libby</span>
-                </div>
-                <p id="selectedMoodDesc" class="text-xs sm:text-sm mt-1" style="color: var(--ink-secondary);">
-                  Banter, adventure, sharp humor &amp; effortless momentum.
-                </p>
-              </div>
-
-              <div class="flex items-center gap-2 flex-wrap">
-                <button onclick="surpriseMe()"
-                        class="min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer flex items-center gap-1.5"
-                        style="background: var(--gold-soft); color: var(--gold-ink); border: 1px solid var(--note-border);">
-                  <span>🎲</span><span>Surprise Me!</span>
-                </button>
-                <button id="seeAllLibbyBtn" onclick="openMoodInRadar()"
-                        class="min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer"
-                        style="background: var(--accent); color: #FFFFFF;">
-                  See all in Libby →
-                </button>
-              </div>
-            </div>
-
-            <!-- Calm Segmented Toggle: From My Libby | Fresh Picks (3) -->
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div class="inline-flex p-1 rounded-full border"
-                   style="background: var(--bg-surface-soft); border-color: var(--border-card);">
-                <button type="button" onclick="setMoodView('libby')" data-mview="libby"
-                        class="mood-view-btn min-h-[34px] px-3.5 py-1 rounded-full text-xs font-bold cursor-pointer">
-                  📚 From My Libby
-                </button>
-                <button type="button" onclick="setMoodView('fresh')" data-mview="fresh"
-                        class="mood-view-btn min-h-[34px] px-3.5 py-1 rounded-full text-xs font-bold cursor-pointer">
-                  ✨ Fresh Picks (3)
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div id="moodSuggestionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- ============================================================
-         TAB 2: LIBBY (WISHLIST & HOLDS)
+         TAB 2: FIND NEXT (MOOD PICKER + LIBBY HOLDS/WISHLIST + FRESH PICKS)
          ============================================================ -->
     <section id="tab-radar" class="hidden space-y-5">
 
-      <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight" style="color: var(--ink-primary);">
-        Libby
-      </h2>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight" style="color: var(--ink-primary);">
+            What are you in the mood to listen to next?
+          </h2>
+          <p class="text-xs sm:text-sm mt-1" style="color: var(--ink-secondary);">
+            Browse by mood across my Libby holds, wishlist, and curated fresh picks.
+          </p>
+        </div>
+        <button type="button" onclick="surpriseMe()"
+                class="min-h-[38px] px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer flex items-center gap-1.5 self-start sm:self-auto shrink-0"
+                style="background: var(--gold-soft); color: var(--gold-ink); border: 1px solid var(--note-border);">
+          <span>🎲</span><span>Surprise Me!</span>
+        </button>
+      </div>
 
-      <!-- Filter Control Panel -->
+      <!-- Interactive Mood Category Cards -->
+      <div id="moodGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Unified Source + Search + Filter Panel -->
       <div class="app-card p-4 sm:p-5 space-y-3.5">
-        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-          <div class="inline-flex p-1 rounded-full border self-start"
+        <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+          <div class="inline-flex flex-wrap p-1 rounded-2xl sm:rounded-full border self-start gap-1"
                style="background: var(--bg-surface-soft); border-color: var(--border-card);">
-            <button id="srcBtnAll" onclick="setRadarSource('all')" data-src="all" class="src-btn min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">All (35)</button>
-            <button id="srcBtnHold" onclick="setRadarSource('hold')" data-src="hold" class="src-btn min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">📌 Holds (8)</button>
-            <button id="srcBtnWishlist" onclick="setRadarSource('wishlist')" data-src="wishlist" class="src-btn min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">💛 Wishlist (27)</button>
+            <button id="srcBtnAll" onclick="setRadarSource('all')" data-src="all" class="src-btn min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">📚 All Libby</button>
+            <button id="srcBtnHold" onclick="setRadarSource('hold')" data-src="hold" class="src-btn min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">📌 Holds</button>
+            <button id="srcBtnWishlist" onclick="setRadarSource('wishlist')" data-src="wishlist" class="src-btn min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">💛 Wishlist</button>
+            <button id="srcBtnFresh" onclick="setRadarSource('fresh')" data-src="fresh" class="src-btn min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">✨ Fresh Picks</button>
           </div>
 
-          <div class="relative flex-1 md:max-w-sm">
+          <div class="relative flex-1 lg:max-w-sm">
             <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm opacity-60">🔍</span>
             <input id="radarSearch" type="text" oninput="renderRadar()"
                    placeholder="Search title, author, narrator..."
@@ -502,12 +427,7 @@
           </div>
         </div>
 
-        <!-- Category Filter Pills -->
-        <div class="flex items-center gap-1.5 flex-wrap" id="radarMoodPills">
-          <!-- Rendered by JS -->
-        </div>
-
-        <!-- Verdict + Library + Sort + Count -->
+        <!-- Match Score + Library + Sort + Count -->
         <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 divider-rule">
           <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <select id="filterVerdict" onchange="renderRadar()"
@@ -523,7 +443,7 @@
             <select id="filterLibrary" onchange="renderRadar()"
                     class="min-h-[38px] text-xs font-semibold px-3 py-1.5 rounded-full border outline-none cursor-pointer flex-1 sm:flex-none"
                     style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-primary);">
-              <option value="all">All Cards</option>
+              <option value="all">All Libraries</option>
               <option value="Active Hold">📌 Active Hold</option>
               <option value="Santa Clara">🏛️ Santa Clara</option>
               <option value="SFPL">🏛️ SFPL</option>
@@ -547,7 +467,7 @@
           </div>
 
           <div class="flex items-center justify-between sm:justify-end gap-3 text-xs w-full sm:w-auto">
-            <span id="radarResultCount" class="font-bold" style="color: var(--ink-secondary);">Showing 35 books</span>
+            <span id="radarResultCount" class="font-bold" style="color: var(--ink-secondary);">Showing books</span>
             <button onclick="resetRadarFilters()" class="underline underline-offset-4 font-semibold cursor-pointer" style="color: var(--accent-ink);">
               Reset
             </button>
@@ -571,7 +491,7 @@
       </h2>
 
       <div class="space-y-3.5">
-        <h3 class="font-display text-xl font-bold" style="color: var(--ink-primary);">🗓️ Upcoming (7)</h3>
+        <h3 id="upcomingSequelsHeading" class="font-display text-xl font-bold" style="color: var(--ink-primary);">🗓️ Upcoming</h3>
         <div id="upcomingSequelsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Rendered by JS -->
         </div>
@@ -595,13 +515,13 @@
           <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight" style="color: var(--ink-primary);">
             Listening History
           </h2>
-          <p class="text-xs sm:text-sm mt-0.5" style="color: var(--ink-secondary);">
-            Your rated &amp; finished listens — 1–10 scores and quick takeaways.
+          <p id="historySubtitle" class="text-xs sm:text-sm mt-0.5" style="color: var(--ink-secondary);">
+            Rated &amp; reviewed listens — 1–10 scores and quick takeaways.
           </p>
         </div>
         <span id="historyResultCount" class="text-xs font-bold px-3 py-1 rounded-full self-start sm:self-auto"
               style="background: var(--bg-surface-soft); color: var(--ink-secondary); border: 1px solid var(--border-card);">
-          Showing 30 of 186
+          Loading...
         </span>
       </div>
 
@@ -657,12 +577,12 @@
        style="background: var(--bg-header); border-color: var(--border-card); box-shadow: 0 -4px 16px rgba(45, 34, 24, 0.08);">
     <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
       <button onclick="switchTab('pulse')" id="mnav-pulse" class="mobile-nav-btn active py-2 px-1 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
-        <span class="text-lg leading-none">🏠</span>
-        <span class="text-[11px] font-bold">Home</span>
+        <span class="text-lg leading-none">🎧</span>
+        <span class="text-[11px] font-bold">Listening</span>
       </button>
       <button onclick="switchTab('radar')" id="mnav-radar" class="mobile-nav-btn py-2 px-1 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
-        <span class="text-lg leading-none">📚</span>
-        <span id="mnavRadarLabel" class="text-[11px] font-bold">Libby (36)</span>
+        <span class="text-lg leading-none">✨</span>
+        <span id="mnavRadarLabel" class="text-[11px] font-bold">Find Next</span>
       </button>
       <button onclick="switchTab('sequels')" id="mnav-sequels" class="mobile-nav-btn py-2 px-1 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
         <span class="text-lg leading-none">📅</span>
@@ -735,15 +655,10 @@
 
     function updateEditLockUI() {
       const btn = document.getElementById("editLockBtn");
-      const badge = document.getElementById("viewOnlyBadge");
       if (btn) {
         btn.textContent = IS_VIEW_ONLY ? "🔒" : "🔓";
         btn.title = IS_VIEW_ONLY ? "Unlock edit mode" : "Edit mode unlocked (click to lock)";
         btn.setAttribute("aria-label", btn.title);
-      }
-      if (badge) {
-        if (IS_VIEW_ONLY) badge.classList.remove("hidden");
-        else badge.classList.add("hidden");
       }
     }
 
@@ -837,9 +752,7 @@
     }
     let APP_DATA = JSON.parse(JSON.stringify(INITIAL_DATA));
     let activeTab = "pulse";
-    let selectedMood = "fun";
-    let moodView = "libby"; // 'libby' | 'fresh'
-    let radarSource = "all";
+    let radarSource = "all"; // 'all' | 'hold' | 'wishlist' | 'fresh'
     let radarMood = "all";
     let historyTier = "all";
     let historyMood = "all";
@@ -872,25 +785,26 @@
     function jumpToRadar(sourceFilter, moodFilter, searchText) {
       radarSource = sourceFilter || "all";
       radarMood = moodFilter || "all";
-      if (typeof searchText === "string") {
-        document.getElementById("radarSearch").value = searchText;
+      highlightedBookId = null;
+      const searchEl = document.getElementById("radarSearch");
+      if (searchEl && typeof searchText === "string") {
+        searchEl.value = searchText;
       }
-      document.getElementById("filterVerdict").value = "all";
-      document.getElementById("filterLibrary").value = "all";
+      const verdictEl = document.getElementById("filterVerdict");
+      if (verdictEl) verdictEl.value = "all";
+      const libEl = document.getElementById("filterLibrary");
+      if (libEl) libEl.value = "all";
+      renderMoodPicker();
       syncRadarControls();
       renderRadar();
       switchTab("radar");
     }
 
-    function openMoodInRadar() {
-      jumpToRadar("all", selectedMood, "");
-    }
-
     function clickCategoryChip(moodId) {
-      if (activeTab === "pulse") {
-        selectMood(moodId);
-      } else if (activeTab === "history") {
+      if (activeTab === "history") {
         setHistoryMood(moodId);
+      } else if (activeTab === "radar") {
+        setRadarMood(moodId);
       } else {
         jumpToRadar("all", moodId, "");
       }
@@ -1387,7 +1301,7 @@
       `;
     }
 
-    // ==================== TAB 1: UNIFIED HERO CARDS ====================
+    // ==================== TAB 1: NOW LISTENING (SPLIT SHELF) ====================
     let isInitialLiveSync = false;
 
     function renderHero() {
@@ -1399,7 +1313,7 @@
 
       if (isInitialLiveSync) {
         grid.innerHTML = `
-          <article class="hero-card p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-2 lg:col-span-2">
+          <article class="hero-card p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-2">
             <div class="text-2xl">📚</div>
             <h2 class="font-display text-lg sm:text-xl font-bold" style="color: var(--ink-primary);">Syncing your shelf...</h2>
             <p class="text-xs sm:text-sm" style="color: var(--ink-secondary);">Loading your latest Libby &amp; listening log.</p>
@@ -1410,7 +1324,7 @@
 
       if (apiLoadError) {
         grid.innerHTML = `
-          <article class="hero-card p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3 lg:col-span-2">
+          <article class="hero-card p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3">
             <div class="text-3xl">🔌</div>
             <h2 class="font-display text-xl sm:text-2xl font-bold" style="color: var(--ink-primary);">Almost ready to sync!</h2>
             <p class="text-sm max-w-md" style="color: var(--ink-secondary);">${apiLoadError}</p>
@@ -1424,140 +1338,166 @@
         return;
       }
 
+      const borrowedSectionHtml = deckList.length ? `
+        <div class="space-y-3">
+          <h2 class="font-display text-xl sm:text-2xl font-bold leading-tight" style="color: var(--ink-primary);">
+            📚 Borrowed &amp; Ready on My Shelf (${deckList.length})
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${deckList.map((d, idx) => `
+              <article class="deck-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold stamp-badge"
+                          style="background: var(--secondary-soft); color: var(--secondary-ink); border: 1px solid var(--secondary);">
+                      ✨ On Shelf · Ready to Go
+                    </span>
+                    ${renderMatchPill(d.matchScore)}
+                  </div>
+
+                  <div>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold leading-snug" style="color: var(--ink-primary);">${d.title}</h3>
+                    <p class="text-sm font-medium mt-0.5" style="color: var(--ink-secondary);">
+                      by ${d.author}
+                      ${d.highlightTag ? `<span class="text-[11px] font-semibold ml-1.5 px-2 py-0.5 rounded-full inline-block mt-1 sm:mt-0" style="background: var(--gold-soft); color: var(--gold-ink);">${d.highlightTag}</span>` : ""}
+                    </p>
+                  </div>
+
+                  ${renderMetaRow(d.narrator, d.hours, d.gr, "var(--deck-border)")}
+
+                  <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">${d.blurb}</p>
+
+                  ${d.note ? `
+                    <p class="text-xs leading-snug px-3 py-2 rounded-xl"
+                       style="background: var(--note-bg); border: 1px solid var(--note-border); color: var(--note-ink);">
+                      <strong>Note:</strong> ${d.note}
+                    </p>
+                  ` : ""}
+                </div>
+
+                <div class="pt-3 divider-rule flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-1.5 flex-wrap">${renderCategoryChips(d.moods)}</div>
+                  ${IS_VIEW_ONLY ? "" : `
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="promoteOnDeck(${idx})"
+                              class="px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+                              style="background: var(--btn-complete-active); color: #FFFFFF;">
+                        🎧 Start Listening
+                      </button>
+                      <button type="button" onclick="removeFromShelf(${idx})" title="Remove from shelf"
+                              class="px-2.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+                              style="background: var(--bg-surface); color: var(--ink-muted); border: 1px solid var(--border-subtle);">
+                        ✕
+                      </button>
+                    </div>
+                  `}
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      ` : (IS_VIEW_ONLY ? "" : `
+        <div class="space-y-3">
+          <h2 class="font-display text-xl sm:text-2xl font-bold leading-tight" style="color: var(--ink-primary);">
+            📚 Borrowed &amp; Ready on My Shelf
+          </h2>
+          <article class="deck-card p-6 flex flex-col items-center justify-center text-center gap-3">
+            <div class="text-3xl">📚</div>
+            <h3 class="font-display text-xl font-bold" style="color: var(--ink-primary);">Pick your next listen</h3>
+            <p class="text-sm max-w-sm" style="color: var(--ink-secondary);">Explore your mood picker, Libby queue, or Fresh Picks.</p>
+            <button onclick="jumpToRadar('all')" class="min-h-[40px] px-5 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background: var(--btn-complete-active); color: #FFFFFF;">
+              ✨ Find Next →
+            </button>
+          </article>
+        </div>
+      `);
+
       if (!c) {
         grid.innerHTML = `
-          <article class="hero-card p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3 lg:col-span-2">
-            <div class="text-3xl">🎧</div>
-            <h2 class="font-display text-xl sm:text-2xl font-bold" style="color: var(--ink-primary);">${IS_VIEW_ONLY ? "Between listens right now" : "Ready for your next listen"}</h2>
-            <p class="text-sm max-w-md" style="color: var(--ink-secondary);">${IS_VIEW_ONLY ? "Browse Mindy's Libby shelf, Fresh Picks, or History below." : "Pick a mood below or tap <strong>🎧 Start</strong> on any book in Libby or Fresh Picks to put it on your shelf."}</p>
-            <div class="flex items-center gap-2 flex-wrap justify-center pt-1">
-              <button onclick="jumpToRadar('all')" class="min-h-[40px] px-5 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background: var(--btn-complete-active); color: #FFFFFF;">
-                Browse Libby →
-              </button>
-              <button onclick="switchTab('history')" class="min-h-[40px] px-5 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--border-strong);">
-                📖 View History
-              </button>
-            </div>
-          </article>
+          <div class="space-y-3">
+            <h2 class="font-display text-xl sm:text-2xl font-bold leading-tight" style="color: var(--ink-primary);">
+              🎧 Currently Listening
+            </h2>
+            <article class="hero-card p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3">
+              <div class="text-3xl">🎧</div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold" style="color: var(--ink-primary);">${IS_VIEW_ONLY ? "Between listens right now" : "Ready for your next listen"}</h3>
+              <p class="text-sm max-w-md" style="color: var(--ink-secondary);">${IS_VIEW_ONLY ? "Browse Find Next for upcoming Libby picks, or check out Listening History." : "Open <strong>✨ Find Next</strong> and tap <strong>🎧 Start</strong> on any book to put it on your shelf."}</p>
+              <div class="flex items-center gap-2 flex-wrap justify-center pt-1">
+                <button onclick="jumpToRadar('all')" class="min-h-[40px] px-5 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background: var(--btn-complete-active); color: #FFFFFF;">
+                  ✨ Find Next →
+                </button>
+                <button onclick="switchTab('history')" class="min-h-[40px] px-5 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--border-strong);">
+                  📖 View History
+                </button>
+              </div>
+            </article>
+          </div>
+          ${borrowedSectionHtml}
         `;
         return;
       }
 
-      const onDeckHtml = deckList.length ? deckList.map((d, idx) => `
-        <article class="deck-card p-5 sm:p-6 flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold stamp-badge"
-                    style="background: var(--secondary-soft); color: var(--secondary-ink); border: 1px solid var(--secondary);">
-                ✨ On Shelf · Ready to Go
-              </span>
-              ${renderMatchPill(d.matchScore)}
-            </div>
-
-            <div>
-              <h2 class="font-display text-xl sm:text-2xl font-bold leading-snug" style="color: var(--ink-primary);">${d.title}</h2>
-              <p class="text-sm font-medium mt-0.5" style="color: var(--ink-secondary);">
-                by ${d.author}
-                ${d.highlightTag ? `<span class="text-[11px] font-semibold ml-1.5 px-2 py-0.5 rounded-full inline-block mt-1 sm:mt-0" style="background: var(--gold-soft); color: var(--gold-ink);">${d.highlightTag}</span>` : ""}
-              </p>
-            </div>
-
-            ${renderMetaRow(d.narrator, d.hours, d.gr, "var(--deck-border)")}
-
-            <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">${d.blurb}</p>
-
-            ${d.note ? `
-              <p class="text-xs leading-snug px-3 py-2 rounded-xl"
-                 style="background: var(--note-bg); border: 1px solid var(--note-border); color: var(--note-ink);">
-                <strong>Note:</strong> ${d.note}
-              </p>
-            ` : ""}
-          </div>
-
-          <div class="pt-3 divider-rule flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-1.5 flex-wrap">${renderCategoryChips(d.moods)}</div>
-            ${IS_VIEW_ONLY ? "" : `
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="promoteOnDeck(${idx})"
-                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                        style="background: var(--btn-complete-active); color: #FFFFFF;">
-                  🎧 Start Listening
-                </button>
-                <button type="button" onclick="removeFromShelf(${idx})" title="Remove from shelf"
-                        class="px-2.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                        style="background: var(--bg-surface); color: var(--ink-muted); border: 1px solid var(--border-subtle);">
-                  ✕
-                </button>
-              </div>
-            `}
-          </div>
-        </article>
-      `).join("") : (IS_VIEW_ONLY ? "" : `
-        <article class="deck-card p-6 flex flex-col items-center justify-center text-center gap-3">
-          <div class="text-3xl">📚</div>
-          <h3 class="font-display text-xl font-bold" style="color: var(--ink-primary);">Pick your next listen</h3>
-          <p class="text-sm max-w-sm" style="color: var(--ink-secondary);">Choose a mood below or browse Libby.</p>
-          <button onclick="jumpToRadar('all')" class="min-h-[40px] px-5 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background: var(--btn-complete-active); color: #FFFFFF;">
-            Browse Libby →
-          </button>
-        </article>
-      `);
-
       grid.innerHTML = `
-        <!-- Currently Listening -->
-        <article class="hero-card p-5 sm:p-6 flex flex-col justify-between gap-4${(!deckList.length && IS_VIEW_ONLY) ? ' lg:col-span-2' : ''}">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold stamp-badge"
-                    style="background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent);">
-                🎧 Currently Listening
-              </span>
-              ${renderMatchPill(c.matchScore)}
+        <!-- Section 1: Currently Listening Spotlight -->
+        <div class="space-y-3">
+          <h2 class="font-display text-xl sm:text-2xl font-bold leading-tight" style="color: var(--ink-primary);">
+            🎧 Currently Listening
+          </h2>
+          <article class="hero-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold stamp-badge"
+                      style="background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent);">
+                  🎧 Currently Listening
+                </span>
+                ${renderMatchPill(c.matchScore)}
+              </div>
+
+              <div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold leading-snug" style="color: var(--ink-primary);">${c.title}</h3>
+                <p class="text-sm font-medium mt-0.5" style="color: var(--ink-secondary);">
+                  by ${c.author}
+                  ${c.highlightTag ? `<span class="text-[11px] font-semibold ml-1.5 px-2 py-0.5 rounded-full inline-block mt-1 sm:mt-0" style="background: var(--gold-soft); color: var(--gold-ink);">${c.highlightTag}</span>` : ""}
+                </p>
+              </div>
+
+              ${renderMetaRow(c.narrator, c.hours, c.gr, "var(--hero-border)")}
+
+              <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">${c.blurb}</p>
+
+              ${c.note ? `
+                <p class="text-xs leading-snug px-3 py-2 rounded-xl"
+                   style="background: var(--note-bg); border: 1px solid var(--note-border); color: var(--note-ink);">
+                  <strong>Note:</strong> ${c.note}
+                </p>
+              ` : ""}
             </div>
 
-            <div>
-              <h2 class="font-display text-xl sm:text-2xl font-bold leading-snug" style="color: var(--ink-primary);">${c.title}</h2>
-              <p class="text-sm font-medium mt-0.5" style="color: var(--ink-secondary);">
-                by ${c.author}
-                ${c.highlightTag ? `<span class="text-[11px] font-semibold ml-1.5 px-2 py-0.5 rounded-full inline-block mt-1 sm:mt-0" style="background: var(--gold-soft); color: var(--gold-ink);">${c.highlightTag}</span>` : ""}
-              </p>
+            <div class="space-y-1">
+              <div class="pt-3 divider-rule flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">${renderCategoryChips(c.moods)}</div>
+                ${IS_VIEW_ONLY ? "" : `
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="toggleDrawer('complete')"
+                            class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+                            style="background: ${activeDrawer === 'complete' ? 'var(--btn-complete-active)' : 'var(--btn-complete-bg)'}; color: ${activeDrawer === 'complete' ? '#FFFFFF' : 'var(--btn-complete-ink)'}; border: 1px solid var(--btn-complete-border);">
+                      ✓ Complete
+                    </button>
+                    <button type="button" onclick="toggleDrawer('dnf')"
+                            class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+                            style="background: ${activeDrawer === 'dnf' ? 'var(--btn-dnf-active)' : 'var(--btn-dnf-bg)'}; color: ${activeDrawer === 'dnf' ? '#FFFFFF' : 'var(--btn-dnf-ink)'}; border: 1px solid var(--btn-dnf-border);">
+                      ✕ DNF
+                    </button>
+                  </div>
+                `}
+              </div>
+              ${IS_VIEW_ONLY ? "" : renderOutcomeDrawer()}
             </div>
+          </article>
+        </div>
 
-            ${renderMetaRow(c.narrator, c.hours, c.gr, "var(--hero-border)")}
-
-            <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">${c.blurb}</p>
-
-            ${c.note ? `
-              <p class="text-xs leading-snug px-3 py-2 rounded-xl"
-                 style="background: var(--note-bg); border: 1px solid var(--note-border); color: var(--note-ink);">
-                <strong>Note:</strong> ${c.note}
-              </p>
-            ` : ""}
-          </div>
-
-          <div class="space-y-1">
-            <div class="pt-3 divider-rule flex items-center justify-between gap-2 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">${renderCategoryChips(c.moods)}</div>
-              ${IS_VIEW_ONLY ? "" : `
-                <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="toggleDrawer('complete')"
-                          class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                          style="background: ${activeDrawer === 'complete' ? 'var(--btn-complete-active)' : 'var(--btn-complete-bg)'}; color: ${activeDrawer === 'complete' ? '#FFFFFF' : 'var(--btn-complete-ink)'}; border: 1px solid var(--btn-complete-border);">
-                    ✓ Complete
-                  </button>
-                  <button type="button" onclick="toggleDrawer('dnf')"
-                          class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                          style="background: ${activeDrawer === 'dnf' ? 'var(--btn-dnf-active)' : 'var(--btn-dnf-bg)'}; color: ${activeDrawer === 'dnf' ? '#FFFFFF' : 'var(--btn-dnf-ink)'}; border: 1px solid var(--btn-dnf-border);">
-                    ✕ DNF
-                  </button>
-                </div>
-              `}
-            </div>
-            ${IS_VIEW_ONLY ? "" : renderOutcomeDrawer()}
-          </div>
-        </article>
-
-        ${onDeckHtml}
+        <!-- Section 2: Borrowed & Ready on My Shelf -->
+        ${borrowedSectionHtml}
       `;
     }
 
@@ -1565,7 +1505,7 @@
     function renderBookCard(b, prefix = "radar") {
       const isHold = b.source === "hold";
       const isFresh = b.source === "fresh";
-      const isHighlight = highlightedBookId === b.id && prefix === "mood";
+      const isHighlight = highlightedBookId === b.id;
       const locLabel = isHold
         ? (b.holdAction ? `📌 ${b.holdAction}` : "📌 Hold")
         : `🏛️ ${b.library}`;
@@ -1656,156 +1596,100 @@
       `;
     }
 
-    // ==================== TAB 1: MOOD PICKER ====================
+    // ==================== TAB 2: FIND NEXT (MOOD PICKER + LIBBY + FRESH PICKS) ====================
+    function getRadarPool(src) {
+      if (src === "fresh") return APP_DATA.freshPicks || [];
+      const libby = APP_DATA.books || [];
+      if (src === "hold") return libby.filter(b => b.source === "hold");
+      if (src === "wishlist") return libby.filter(b => b.source === "wishlist");
+      return libby;
+    }
+
+    function bookMatchesMood(b, moodId) {
+      if (moodId === "all") return true;
+      if (b.source === "fresh" && b.freshCategory === moodId) return true;
+      return Array.isArray(b.moods) && b.moods.includes(moodId);
+    }
+
     function renderMoodPicker() {
       const grid = document.getElementById("moodGrid");
-      grid.innerHTML = MOOD_CATEGORIES.map(m => {
-        const count = APP_DATA.books.filter(b => b.moods.includes(m.id) && b.confidence >= 6).length;
-        const isSel = selectedMood === m.id;
+      if (!grid) return;
+      const pool = getRadarPool(radarSource);
+      const activeBadgeBg = radarSource === "fresh" ? "var(--secondary)" : "var(--accent)";
+
+      const allCard = {
+        id: "all",
+        icon: "📚",
+        label: "All Moods",
+        desc: "Show every book across all categories below.",
+        count: pool.length
+      };
+      const cards = [
+        allCard,
+        ...MOOD_CATEGORIES.map(m => ({
+          id: m.id,
+          icon: m.icon,
+          label: m.label,
+          desc: m.desc,
+          count: pool.filter(b => bookMatchesMood(b, m.id)).length
+        }))
+      ];
+
+      grid.innerHTML = cards.map(m => {
+        const isSel = radarMood === m.id;
         return `
-          <button onclick="selectMood('${m.id}')" class="mood-card ${isSel ? 'selected' : ''} p-4 text-left flex items-start gap-3.5">
-            <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shrink-0"
+          <button type="button" onclick="setRadarMood('${m.id}')" class="mood-card ${isSel ? 'selected' : ''} p-3.5 text-left flex items-start gap-3">
+            <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl shrink-0"
                  style="background: ${isSel ? 'var(--bg-surface)' : 'var(--bg-surface-soft)'}; border: 1px solid var(--border-card);">
               ${m.icon}
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
-                <h3 class="font-display font-bold text-base leading-tight" style="color: var(--ink-primary);">${m.label}</h3>
+                <h3 class="font-display font-bold text-sm sm:text-[15px] leading-tight" style="color: var(--ink-primary);">${m.label}</h3>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0"
-                      style="background: ${isSel ? 'var(--accent)' : 'var(--bg-surface-soft)'}; color: ${isSel ? '#FFFFFF' : 'var(--ink-secondary)'};">
-                  ${count}
+                      style="background: ${isSel ? activeBadgeBg : 'var(--bg-surface-soft)'}; color: ${isSel ? '#FFFFFF' : 'var(--ink-secondary)'};">
+                  ${m.count}
                 </span>
               </div>
-              <p class="text-xs mt-1 leading-snug" style="color: var(--ink-secondary);">${m.desc}</p>
+              <p class="text-[11px] sm:text-xs mt-1 leading-snug" style="color: var(--ink-secondary);">${m.desc}</p>
             </div>
           </button>
         `;
       }).join("");
-
-      renderMoodSuggestions();
     }
 
-    function getMoodRankedBooks(moodId) {
-      const waitSeq = new Set(["Vengeful", "Victorious"]);
-      return APP_DATA.books
-        .filter(b => b.moods.includes(moodId) && b.confidence >= 6)
-        .sort((a, b) => {
-          const penA = waitSeq.has(a.title) ? 1.5 : 0;
-          const penB = waitSeq.has(b.title) ? 1.5 : 0;
-          const scoreA = a.confidence - penA + (a.source === "hold" ? 0.25 : 0);
-          const scoreB = b.confidence - penB + (b.source === "hold" ? 0.25 : 0);
-          if (scoreB !== scoreA) return scoreB - scoreA;
-          return (b.gr.p5 || 0) - (a.gr.p5 || 0);
-        });
-    }
-
-    function getFreshPicksForMood(moodId) {
-      return (APP_DATA.freshPicks || []).filter(b => b.freshCategory === moodId);
-    }
-
-    function selectMood(moodId) {
-      selectedMood = moodId;
-      highlightedBookId = null;
-      renderMoodPicker();
-    }
-
-    function setMoodView(view) {
-      moodView = view;
-      highlightedBookId = null;
-      renderMoodSuggestions();
-    }
-
-    function syncMoodViewButtons() {
-      const freshCount = getFreshPicksForMood(selectedMood).length;
-      document.querySelectorAll(".mood-view-btn").forEach(btn => {
-        const active = btn.dataset.mview === moodView;
-        if (btn.dataset.mview === "fresh") {
-          btn.textContent = `✨ Fresh Picks (${freshCount})`;
-          btn.style.background = active ? "var(--secondary)" : "transparent";
-        } else {
-          btn.style.background = active ? "var(--accent)" : "transparent";
-        }
-        btn.style.color = active ? "#FFFFFF" : "var(--ink-secondary)";
-      });
-    }
-
-    function renderMoodSuggestions() {
-      const m = MOOD_CATEGORIES.find(x => x.id === selectedMood);
-      const allInMood = APP_DATA.books.filter(b => b.moods.includes(selectedMood));
-      const freshList = getFreshPicksForMood(selectedMood);
-      const ranked = getMoodRankedBooks(selectedMood);
-      const shown = moodView === "fresh" ? freshList : ranked.slice(0, 4);
-
-      syncMoodViewButtons();
-
-      document.getElementById("selectedMoodIcon").textContent = m.icon;
-      document.getElementById("selectedMoodTitle").textContent = m.label;
-
-      const countPill = document.getElementById("selectedMoodCount");
-      if (moodView === "fresh") {
-        countPill.textContent = `${freshList.length} Fresh Picks`;
-        countPill.style.background = "var(--secondary-soft)";
-        countPill.style.color = "var(--secondary-ink)";
-      } else {
-        countPill.textContent = `${allInMood.length} in Libby`;
-        countPill.style.background = "var(--accent-soft)";
-        countPill.style.color = "var(--accent-ink)";
-      }
-
-      document.getElementById("selectedMoodDesc").textContent = m.desc;
-      document.getElementById("seeAllLibbyBtn").classList.toggle("hidden", moodView === "fresh");
-
-      const grid = document.getElementById("moodSuggestionsGrid");
-      if (moodView === "fresh" && !shown.length) {
-        grid.innerHTML = `
-          <div class="app-card p-8 text-center md:col-span-2 space-y-2">
-            <div class="text-2xl">✨</div>
-            <p class="font-display text-lg font-bold" style="color: var(--ink-primary);">All Fresh Picks moved in ${m.label}</p>
-            <p class="text-xs" style="color: var(--ink-muted);">Ask in chat anytime for 3 more picks, or switch back to From My Libby.</p>
-            <button type="button" onclick="setMoodView('libby')" class="mt-2 px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer" style="background: var(--accent); color: #FFFFFF;">
-              View From My Libby
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = shown.map(b => renderBookCard(b, "mood")).join("");
-    }
-
-    function surpriseMe() {
-      const pool = moodView === "fresh"
-        ? getFreshPicksForMood(selectedMood)
-        : getMoodRankedBooks(selectedMood).slice(0, 4);
-      if (!pool.length) return;
-      let pick = pool[Math.floor(Math.random() * pool.length)];
-      if (pool.length > 1 && pick.id === highlightedBookId) {
-        pick = pool[(pool.indexOf(pick) + 1) % pool.length];
-      }
-      highlightedBookId = pick.id;
-      renderMoodSuggestions();
-    }
-
-    // ==================== TAB 2: LIBBY ====================
     function setRadarSource(src) {
       radarSource = src;
+      highlightedBookId = null;
+      if (src === "fresh") {
+        const libEl = document.getElementById("filterLibrary");
+        if (libEl) libEl.value = "all";
+      }
+      renderMoodPicker();
       syncRadarControls();
       renderRadar();
     }
 
     function setRadarMood(mId) {
       radarMood = mId;
-      syncRadarControls();
+      highlightedBookId = null;
+      renderMoodPicker();
       renderRadar();
     }
 
     function resetRadarFilters() {
       radarSource = "all";
       radarMood = "all";
-      document.getElementById("radarSearch").value = "";
-      document.getElementById("filterVerdict").value = "all";
-      document.getElementById("filterLibrary").value = "all";
-      document.getElementById("filterSort").value = "confidence";
+      highlightedBookId = null;
+      const searchEl = document.getElementById("radarSearch");
+      if (searchEl) searchEl.value = "";
+      const verdictEl = document.getElementById("filterVerdict");
+      if (verdictEl) verdictEl.value = "all";
+      const libEl = document.getElementById("filterLibrary");
+      if (libEl) libEl.value = "all";
+      const sortEl = document.getElementById("filterSort");
+      if (sortEl) sortEl.value = "confidence";
+      renderMoodPicker();
       syncRadarControls();
       renderRadar();
     }
@@ -1813,19 +1697,15 @@
     function syncRadarControls() {
       document.querySelectorAll(".src-btn").forEach(btn => {
         const active = btn.dataset.src === radarSource;
-        btn.style.background = active ? "var(--accent)" : "transparent";
+        const activeColor = btn.dataset.src === "fresh" ? "var(--secondary)" : "var(--accent)";
+        btn.style.background = active ? activeColor : "transparent";
         btn.style.color = active ? "#FFFFFF" : "var(--ink-secondary)";
       });
 
-      document.getElementById("radarMoodPills").innerHTML = `
-        <button onclick="setRadarMood('all')" class="pill-filter min-h-[34px] ${radarMood === 'all' ? 'active' : ''} px-3 py-1.5 text-xs font-semibold cursor-pointer">
-          All Categories
-        </button>
-      ` + MOOD_CATEGORIES.map(m => `
-        <button onclick="setRadarMood('${m.id}')" class="pill-filter min-h-[34px] ${radarMood === m.id ? 'active' : ''} px-3 py-1.5 text-xs font-semibold cursor-pointer">
-          ${m.icon} ${m.short}
-        </button>
-      `).join("");
+      const libEl = document.getElementById("filterLibrary");
+      if (libEl) {
+        libEl.classList.toggle("hidden", radarSource === "fresh");
+      }
     }
 
     function matchesTier(conf, tier) {
@@ -1837,43 +1717,74 @@
       return true;
     }
 
-    function renderRadar() {
-      const q = (document.getElementById("radarSearch").value || "").trim().toLowerCase();
-      const tier = document.getElementById("filterVerdict").value;
-      const library = document.getElementById("filterLibrary").value;
-      const sort = document.getElementById("filterSort").value;
+    function getFilteredRadarList() {
+      const searchEl = document.getElementById("radarSearch");
+      const verdictEl = document.getElementById("filterVerdict");
+      const libEl = document.getElementById("filterLibrary");
+      const sortEl = document.getElementById("filterSort");
 
-      let list = APP_DATA.books.filter(b => {
-        if (radarSource !== "all" && b.source !== radarSource) return false;
-        if (radarMood !== "all" && !b.moods.includes(radarMood)) return false;
+      const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+      const tier = verdictEl ? verdictEl.value : "all";
+      const library = (radarSource === "fresh" || !libEl) ? "all" : libEl.value;
+      const sort = sortEl ? sortEl.value : "confidence";
+
+      const pool = getRadarPool(radarSource);
+      const list = pool.filter(b => {
+        if (!bookMatchesMood(b, radarMood)) return false;
         if (!matchesTier(b.confidence, tier)) return false;
         if (library !== "all" && b.library !== library) return false;
         if (q) {
-          const hay = `${b.title} ${b.author} ${b.audio.narrator} ${b.why} ${b.note} ${b.recBy} ${b.library}`.toLowerCase();
+          const hay = `${b.title} ${b.author} ${(b.audio && b.audio.narrator) || ""} ${b.why || ""} ${b.note || ""} ${b.recBy || ""} ${b.library || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
       list.sort((a, b) => {
-        if (sort === "confidence") return b.confidence - a.confidence || (b.gr.p5 || 0) - (a.gr.p5 || 0);
-        if (sort === "gr") return (b.gr.avg || 0) - (a.gr.avg || 0);
-        if (sort === "p5") return (b.gr.p5 || 0) - (a.gr.p5 || 0);
-        if (sort === "p3") return (a.gr.p3 || 99) - (b.gr.p3 || 99);
-        if (sort === "runtime") return (a.audio.hours || 99) - (b.audio.hours || 99);
-        return (a.source === b.source ? a.order - b.order : (a.source === "hold" ? -1 : 1));
+        if (sort === "confidence") return (b.confidence || 0) - (a.confidence || 0) || ((b.gr && b.gr.p5) || 0) - ((a.gr && a.gr.p5) || 0);
+        if (sort === "gr") return ((b.gr && b.gr.avg) || 0) - ((a.gr && a.gr.avg) || 0);
+        if (sort === "p5") return ((b.gr && b.gr.p5) || 0) - ((a.gr && a.gr.p5) || 0);
+        if (sort === "p3") return ((a.gr && a.gr.p3) || 99) - ((b.gr && b.gr.p3) || 99);
+        if (sort === "runtime") return ((a.audio && a.audio.hours) || 99) - ((b.audio && b.audio.hours) || 99);
+        return (a.source === b.source ? (a.order || 0) - (b.order || 0) : (a.source === "hold" ? -1 : 1));
       });
 
-      document.getElementById("radarResultCount").textContent =
-        `Showing ${list.length} of ${APP_DATA.books.length}`;
+      return list;
+    }
+
+    function renderRadar() {
+      const pool = getRadarPool(radarSource);
+      const list = getFilteredRadarList();
+
+      const countEl = document.getElementById("radarResultCount");
+      if (countEl) {
+        countEl.textContent = `Showing ${list.length} of ${pool.length}`;
+      }
 
       const grid = document.getElementById("radarGrid");
+      if (!grid) return;
+
       if (!list.length) {
+        if (radarSource === "fresh" && radarMood !== "all" && !((document.getElementById("radarSearch") || {}).value || "").trim()) {
+          const m = MOOD_CATEGORIES.find(x => x.id === radarMood);
+          grid.innerHTML = `
+            <div class="app-card p-10 text-center md:col-span-2 space-y-2">
+              <div class="text-3xl">✨</div>
+              <p class="font-display text-lg font-bold" style="color: var(--ink-primary);">All Fresh Picks moved in ${m ? m.label : "this category"}</p>
+              <p class="text-xs" style="color: var(--ink-muted);">View All Libby books in this mood, or ask in chat anytime for more fresh picks.</p>
+              <div class="flex items-center justify-center gap-2 pt-2">
+                <button type="button" onclick="setRadarSource('all')" class="min-h-[38px] px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer" style="background: var(--accent); color: #fff;">View All Libby</button>
+                <button type="button" onclick="setRadarMood('all')" class="min-h-[38px] px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer border" style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-secondary);">All Fresh Picks</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
         grid.innerHTML = `
           <div class="app-card p-10 text-center md:col-span-2 space-y-2">
             <div class="text-3xl">📚</div>
             <p class="font-display text-lg font-bold" style="color: var(--ink-primary);">No books match those filters</p>
-            <p class="text-xs" style="color: var(--ink-muted);">Try clearing a category, library card, or search filter.</p>
+            <p class="text-xs" style="color: var(--ink-muted);">Try clearing a mood, library card, or search filter.</p>
             <button onclick="resetRadarFilters()" class="mt-2 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer" style="background: var(--accent); color: #fff;">Reset Filters</button>
           </div>
         `;
@@ -1881,6 +1792,23 @@
       }
 
       grid.innerHTML = list.map(b => renderBookCard(b, "radar")).join("");
+    }
+
+    function surpriseMe() {
+      const list = getFilteredRadarList();
+      if (!list.length) return;
+      const topPool = list.filter(b => (b.confidence || 0) >= 8);
+      const pool = topPool.length ? topPool : list;
+      let pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && pick.id === highlightedBookId) {
+        pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+      }
+      highlightedBookId = pick.id;
+      renderRadar();
+      const card = document.getElementById("card-radar-" + pick.id);
+      if (card) {
+        card.scrollIntoView({ behavior: "instant", block: "center" });
+      }
     }
 
     // ==================== TAB 3: 2027 SEQUELS ====================
@@ -2480,28 +2408,52 @@
     }
 
     function updateLiveCounts() {
-      const totalLibby = APP_DATA.books.length;
-      const holdsCount = APP_DATA.books.filter(b => b.source === "hold").length;
-      const wishlistCount = APP_DATA.books.filter(b => b.source === "wishlist").length;
-      const loggedCount = APP_DATA.stats.logged;
+      const books = APP_DATA.books || [];
+      const totalLibby = books.length;
+      const holdsCount = books.filter(b => b.source === "hold").length;
+      const wishlistCount = books.filter(b => b.source === "wishlist").length;
+      const freshCount = (APP_DATA.freshPicks || []).length;
+      const totalFindNext = totalLibby + freshCount;
+      const loggedCount = (APP_DATA.stats && APP_DATA.stats.logged) || 0;
       const historyCount = (APP_DATA.history || []).length;
-
-      document.getElementById("syncLabel").textContent = `${loggedCount} listened · ${totalLibby} in Libby`;
-      document.getElementById("navRadarCount").textContent = `(${totalLibby})`;
-      document.getElementById("mnavRadarLabel").textContent = `Libby (${totalLibby})`;
-      const navHist = document.getElementById("navHistoryCount");
-      if (navHist) navHist.textContent = `(${historyCount})`;
-      document.getElementById("statLogged").textContent = loggedCount;
-      document.getElementById("statWishlist").textContent = wishlistCount;
-      document.getElementById("statHolds").textContent = holdsCount;
       const seqCount = (APP_DATA.upcomingSequels || []).length;
-      const statSeq = document.getElementById("statSequels");
-      if (statSeq) statSeq.textContent = seqCount;
+
+      const syncEl = document.getElementById("syncLabel");
+      if (syncEl) {
+        if (isInitialLiveSync) {
+          syncEl.textContent = "Syncing shelf...";
+        } else if (apiLoadError) {
+          syncEl.textContent = "Sync pending";
+        } else {
+          syncEl.textContent = `${historyCount} reviewed · ~${loggedCount} lifetime listens`;
+        }
+      }
+
+      const navRadar = document.getElementById("navRadarCount");
+      if (navRadar) navRadar.textContent = totalFindNext ? `(${totalFindNext})` : "";
+      const mnavRadar = document.getElementById("mnavRadarLabel");
+      if (mnavRadar) mnavRadar.textContent = "Find Next";
+
       const navSeq = document.getElementById("navSequelsCount");
       if (navSeq) navSeq.textContent = seqCount ? `(${seqCount})` : "";
-      document.getElementById("srcBtnAll").textContent = `All (${totalLibby})`;
-      document.getElementById("srcBtnHold").textContent = `📌 Holds (${holdsCount})`;
-      document.getElementById("srcBtnWishlist").textContent = `💛 Wishlist (${wishlistCount})`;
+      const seqHeading = document.getElementById("upcomingSequelsHeading");
+      if (seqHeading) seqHeading.textContent = seqCount ? `🗓️ Upcoming (${seqCount})` : "🗓️ Upcoming";
+
+      const navHist = document.getElementById("navHistoryCount");
+      if (navHist) navHist.textContent = historyCount ? `(${historyCount})` : "";
+      const histSub = document.getElementById("historySubtitle");
+      if (histSub && !isInitialLiveSync && !apiLoadError) {
+        histSub.textContent = `${historyCount} rated & reviewed listens (out of ~${loggedCount} total audiobooks since 2016).`;
+      }
+
+      const btnAll = document.getElementById("srcBtnAll");
+      if (btnAll) btnAll.textContent = `📚 All Libby (${totalLibby})`;
+      const btnHold = document.getElementById("srcBtnHold");
+      if (btnHold) btnHold.textContent = `📌 Holds (${holdsCount})`;
+      const btnWish = document.getElementById("srcBtnWishlist");
+      if (btnWish) btnWish.textContent = `💛 Wishlist (${wishlistCount})`;
+      const btnFresh = document.getElementById("srcBtnFresh");
+      if (btnFresh) btnFresh.textContent = `✨ Fresh Picks (${freshCount})`;
     }
 
     function renderAll() {
