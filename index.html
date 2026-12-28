@@ -508,19 +508,6 @@
               <option value="low">≤5/10 · Likely Skip</option>
             </select>
 
-            <select id="filterLibrary" onchange="renderRadar()"
-                    class="min-h-[38px] text-xs font-semibold px-3 py-1.5 rounded-full border outline-none cursor-pointer flex-1 sm:flex-none"
-                    style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-primary);">
-              <option value="all">All Libraries</option>
-              <option value="Active Hold">📌 Active Hold</option>
-              <option value="Santa Clara">🏛️ Santa Clara</option>
-              <option value="SFPL">🏛️ SFPL</option>
-              <option value="Peninsula">🏛️ Peninsula</option>
-              <option value="Berkeley">🏛️ Berkeley</option>
-              <option value="Long Beach">🏛️ Long Beach</option>
-              <option value="NCDL">🏛️ NCDL</option>
-            </select>
-
             <select id="filterSort" onchange="renderRadar()"
                     class="min-h-[38px] text-xs font-semibold px-3 py-1.5 rounded-full border outline-none cursor-pointer flex-1 sm:flex-none"
                     style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-primary);">
@@ -859,8 +846,6 @@
       }
       const verdictEl = document.getElementById("filterVerdict");
       if (verdictEl) verdictEl.value = "all";
-      const libEl = document.getElementById("filterLibrary");
-      if (libEl) libEl.value = "all";
       renderMoodPicker();
       syncRadarControls();
       renderRadar();
@@ -1599,7 +1584,7 @@
       const isHighlight = highlightedBookId === b.id;
       const locLabel = isHold
         ? (b.holdAction ? `📌 ${b.holdAction}` : "📌 Hold")
-        : `🏛️ ${b.library}`;
+        : "💛 Wishlist";
 
       const footerActions = IS_VIEW_ONLY ? (
         isFresh ? `<span class="text-[11px] font-semibold" style="color: var(--ink-muted);">✨ Fresh Pick</span>`
@@ -1752,10 +1737,6 @@
     function setRadarSource(src) {
       radarSource = src;
       highlightedBookId = null;
-      if (src === "fresh") {
-        const libEl = document.getElementById("filterLibrary");
-        if (libEl) libEl.value = "all";
-      }
       renderMoodPicker();
       syncRadarControls();
       renderRadar();
@@ -1776,8 +1757,6 @@
       if (searchEl) searchEl.value = "";
       const verdictEl = document.getElementById("filterVerdict");
       if (verdictEl) verdictEl.value = "all";
-      const libEl = document.getElementById("filterLibrary");
-      if (libEl) libEl.value = "all";
       const sortEl = document.getElementById("filterSort");
       if (sortEl) sortEl.value = "confidence";
       renderMoodPicker();
@@ -1792,11 +1771,6 @@
         btn.style.background = active ? activeColor : "transparent";
         btn.style.color = active ? "#FFFFFF" : "var(--ink-secondary)";
       });
-
-      const libEl = document.getElementById("filterLibrary");
-      if (libEl) {
-        libEl.classList.toggle("hidden", radarSource === "fresh");
-      }
     }
 
     function matchesTier(conf, tier) {
@@ -1811,21 +1785,18 @@
     function getFilteredRadarList() {
       const searchEl = document.getElementById("radarSearch");
       const verdictEl = document.getElementById("filterVerdict");
-      const libEl = document.getElementById("filterLibrary");
       const sortEl = document.getElementById("filterSort");
 
       const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
       const tier = verdictEl ? verdictEl.value : "all";
-      const library = (radarSource === "fresh" || !libEl) ? "all" : libEl.value;
       const sort = sortEl ? sortEl.value : "confidence";
 
       const pool = getRadarPool(radarSource);
       const list = pool.filter(b => {
         if (!bookMatchesMood(b, radarMood)) return false;
         if (!matchesTier(b.confidence, tier)) return false;
-        if (library !== "all" && b.library !== library) return false;
         if (q) {
-          const hay = `${b.title} ${b.author} ${(b.audio && b.audio.narrator) || ""} ${b.why || ""} ${b.note || ""} ${b.recBy || ""} ${b.library || ""}`.toLowerCase();
+          const hay = `${b.title} ${b.author} ${(b.audio && b.audio.narrator) || ""} ${b.why || ""} ${b.note || ""} ${b.recBy || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1875,7 +1846,7 @@
           <div class="app-card p-10 text-center md:col-span-2 space-y-2">
             <div class="text-3xl">📚</div>
             <p class="font-display text-lg font-bold" style="color: var(--ink-primary);">No books match those filters</p>
-            <p class="text-xs" style="color: var(--ink-muted);">Try clearing a mood, library card, or search filter.</p>
+            <p class="text-xs" style="color: var(--ink-muted);">Try clearing a mood, match score, or search filter.</p>
             <button onclick="resetRadarFilters()" class="mt-2 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer" style="background: var(--accent); color: #fff;">Reset Filters</button>
           </div>
         `;
