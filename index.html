@@ -55,11 +55,16 @@
       --btn-dnf-ink: #715A4F;
       --btn-dnf-border: #DBD0C3;
       --btn-dnf-active: #8F6F62;
+      --nav-active-bg: #B85A3A;
+      --nav-active-soft: #FBECE6;
+      --nav-active-ink: #8E3F24;
+      --nav-active-border: #B85A3A;
+      --fresh-active-bg: #3E6656;
     }
 
     html[data-theme="dark"] {
       --bg-page: #171310;
-      --bg-pattern: radial-gradient(circle at 18% 12%, rgba(208, 122, 91, 0.09) 0%, transparent 45%),
+      --bg-pattern: radial-gradient(circle at 18% 12%, rgba(110, 158, 136, 0.08) 0%, transparent 45%),
                     radial-gradient(circle at 86% 22%, rgba(120, 168, 146, 0.08) 0%, transparent 42%);
       --bg-surface: #211B16;
       --bg-surface-soft: #2B231D;
@@ -99,6 +104,11 @@
       --btn-dnf-ink: #D2BEB0;
       --btn-dnf-border: #4A3D34;
       --btn-dnf-active: #7D5E51;
+      --nav-active-bg: #4A7260;
+      --nav-active-soft: #1E2E27;
+      --nav-active-ink: #A7D4BE;
+      --nav-active-border: #6E9E88;
+      --fresh-active-bg: #3C6352;
     }
 
     * { box-sizing: border-box; }
@@ -158,7 +168,7 @@
       color: var(--ink-primary);
     }
     .tab-btn.active {
-      background: var(--accent);
+      background: var(--nav-active-bg);
       color: #FFFFFF;
       box-shadow: 0 2px 8px rgba(45, 34, 24, 0.14);
     }
@@ -168,8 +178,8 @@
       border-radius: 14px;
     }
     .mobile-nav-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent-ink);
+      background: var(--nav-active-soft);
+      color: var(--nav-active-ink);
     }
 
     .mood-card {
@@ -180,12 +190,12 @@
       cursor: pointer;
     }
     .mood-card:hover {
-      border-color: var(--accent);
+      border-color: var(--nav-active-border);
       box-shadow: var(--shadow-hover);
     }
     .mood-card.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+      background: var(--nav-active-soft);
+      border-color: var(--nav-active-border);
       box-shadow: var(--shadow-hover);
     }
 
@@ -196,12 +206,12 @@
       border-radius: var(--radius-pill);
     }
     .pill-filter:hover {
-      border-color: var(--accent);
+      border-color: var(--nav-active-border);
       color: var(--ink-primary);
     }
     .pill-filter.active {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--nav-active-bg);
+      border-color: var(--nav-active-border);
       color: #FFFFFF;
     }
 
@@ -404,7 +414,7 @@
                 See what I'm listening to right now plus what's borrowed and ready next. The
                 <strong style="color: var(--secondary-ink);">X/10 Match</strong> badge is a prediction from my
                 <strong style="color: var(--ink-primary);">AI Reading Analyst</strong> — trained on my taste profile
-                across hundreds of listens (what makes me binge a book vs. DNF it, like pacing, banter, world-building,
+                across hundreds of listens (what makes me binge a book vs. DNF (did not finish) it, like pacing, banter, world-building,
                 and favorite narrators). Once I finish or DNF a book, I log my own score and it moves to History.
               </span>
             </li>
@@ -423,7 +433,7 @@
                 <strong style="color: var(--ink-primary);">History (Best spot for friends hunting for a great listen!):</strong>
                 Recent books compare the AI's <strong style="color: var(--ink-primary);">Predicted Match</strong> side-by-side
                 with my <strong style="color: var(--ink-primary);">Actual 1–10 score</strong> and quick takeaway.
-                Filter by rating or mood category — or jump right in:
+                Filter by rating or mood category — or jump right in.
               </span>
             </li>
           </ul>
@@ -1691,7 +1701,7 @@
       const grid = document.getElementById("moodGrid");
       if (!grid) return;
       const pool = getRadarPool(radarSource);
-      const activeBadgeBg = radarSource === "fresh" ? "var(--secondary)" : "var(--accent)";
+      const activeBadgeBg = radarSource === "fresh" ? "var(--fresh-active-bg)" : "var(--nav-active-bg)";
 
       const allCard = {
         id: "all",
@@ -1767,7 +1777,7 @@
     function syncRadarControls() {
       document.querySelectorAll(".src-btn").forEach(btn => {
         const active = btn.dataset.src === radarSource;
-        const activeColor = btn.dataset.src === "fresh" ? "var(--secondary)" : "var(--accent)";
+        const activeColor = btn.dataset.src === "fresh" ? "var(--fresh-active-bg)" : "var(--nav-active-bg)";
         btn.style.background = active ? activeColor : "transparent";
         btn.style.color = active ? "#FFFFFF" : "var(--ink-secondary)";
       });
@@ -2058,7 +2068,7 @@
       { id: "top", label: "9–10/10" },
       { id: "good", label: "7–8/10" },
       { id: "mid", label: "5–6/10" },
-      { id: "dnf", label: "✕ DNF" }
+      { id: "dnf", label: "✕ DNF (Did Not Finish)" }
     ];
 
     function matchesHistoryBand(h, bandId) {
