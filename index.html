@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mindy's Audiobook Shelf</title>
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d6.png" />
+  <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d6.png" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <!-- Mindy's Audiobook Shelf — Banner-Free GitHub Pages Shell (Zero Hardcoded Book Data) -->
+  <style>
+    :root {
+      --bg-page: #F8F3E9;
+      --bg-pattern: radial-gradient(circle at 18% 12%, rgba(194, 98, 66, 0.06) 0%, transparent 45%),
+                    radial-gradient(circle at 86% 22%, rgba(74, 107, 93, 0.07) 0%, transparent 42%);
+      --bg-surface: #FFFDF8;
+      --bg-surface-soft: #F3EBDD;
+      --bg-header: rgba(250, 245, 236, 0.96);
+      --ink-primary: #2B211B;
+      --ink-secondary: #5E4F43;
+      --ink-muted: #877768;
+      --border-card: #E4D7C3;
+      --border-strong: #CBB799;
+      --accent: #B85A3A;
+      --accent-soft: #FBECE6;
+      --accent-ink: #8E3F24;
+      --secondary: #3E6656;
+      --secondary-soft: #E6F0EB;
+      --secondary-ink: #294A3D;
+      --gold: #B6862C;
+      --gold-soft: #FAF1D8;
+      --gold-ink: #7F5B16;
+      --note-bg: #FBF4E4;
+      --note-border: #E8D2A6;
+      --note-ink: #755017;
+      --remove-bg: #F6EAE7;
+      --remove-border: #DEC0B8;
+      --remove-ink: #8A3F32;
+      --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --radius-card: 18px;
+      --radius-pill: 999px;
+      --shadow-card: 0 2px 10px rgba(45, 34, 24, 0.05), 0 1px 2px rgba(45, 34, 24, 0.04);
+      --shadow-hover: 0 6px 18px rgba(45, 34, 24, 0.09);
+      --card-rule: 1px dashed #DFCEB5;
+      --hero-bg: linear-gradient(135deg, #FFFDF8 0%, #F7EFE1 100%);
+      --hero-border: #D9C5A7;
+      --deck-bg: linear-gradient(135deg, #F5F9F6 0%, #EBF3EE 100%);
+      --deck-border: #C4D8CC;
+      --btn-complete-bg: #EDF4F0;
+      --btn-complete-ink: #355648;
+      --btn-complete-border: #C6D8CE;
+      --btn-complete-active: #4E7262;
+      --btn-dnf-bg: #F4EFE8;
+      --btn-dnf-ink: #715A4F;
+      --btn-dnf-border: #DBD0C3;
+      --btn-dnf-active: #8F6F62;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #171310;
+      --bg-pattern: radial-gradient(circle at 18% 12%, rgba(208, 122, 91, 0.09) 0%, transparent 45%),
+                    radial-gradient(circle at 86% 22%, rgba(120, 168, 146, 0.08) 0%, transparent 42%);
+      --bg-surface: #211B16;
+      --bg-surface-soft: #2B231D;
+      --bg-header: rgba(23, 19, 16, 0.94);
+      --ink-primary: #F3ECE0;
+      --ink-secondary: #CBBBA6;
+      --ink-muted: #9A8A77;
+      --border-card: #382E26;
+      --border-strong: #524438;
+      --accent: #D07A5B;
+      --accent-soft: #36221B;
+      --accent-ink: #F2AD93;
+      --secondary: #6E9E88;
+      --secondary-soft: #1E2E27;
+      --secondary-ink: #A7D4BE;
+      --gold: #D3A44B;
+      --gold-soft: #312817;
+      --gold-ink: #EBC87D;
+      --note-bg: #292217;
+      --note-border: #4D3F27;
+      --note-ink: #E5CA95;
+      --remove-bg: #31211E;
+      --remove-border: #593B35;
+      --remove-ink: #E3A598;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.24);
+      --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.42);
+      --card-rule: 1px dashed #3D3229;
+      --hero-bg: linear-gradient(135deg, #241D17 0%, #2C221A 100%);
+      --hero-border: #4D3D30;
+      --deck-bg: linear-gradient(135deg, #1B2520 0%, #202C26 100%);
+      --deck-border: #33483D;
+      --btn-complete-bg: #1E2E27;
+      --btn-complete-ink: #A7D4BE;
+      --btn-complete-border: #385245;
+      --btn-complete-active: #4E7262;
+      --btn-dnf-bg: #2A221D;
+      --btn-dnf-ink: #D2BEB0;
+      --btn-dnf-border: #4A3D34;
+      --btn-dnf-active: #7D5E51;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      background-image: var(--bg-pattern);
+      background-attachment: fixed;
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-display { font-family: var(--font-display); }
+
+    .app-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+    .app-card-hover:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      border: 1.5px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .deck-card {
+      background: var(--deck-bg);
+      border: 1.5px solid var(--deck-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .stamp-badge {
+      border-style: dashed;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+    }
+
+    .divider-rule { border-top: var(--card-rule); }
+
+    .tab-btn {
+      color: var(--ink-secondary);
+      border-radius: var(--radius-pill);
+    }
+    .tab-btn:hover {
+      background: var(--bg-surface-soft);
+      color: var(--ink-primary);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(45, 34, 24, 0.14);
+    }
+
+    .mobile-nav-btn {
+      color: var(--ink-secondary);
+      border-radius: 14px;
+    }
+    .mobile-nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .mood-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+    }
+    .mood-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+    .mood-card.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .pill-filter {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-pill);
+    }
+    .pill-filter:hover {
+      border-color: var(--accent);
+      color: var(--ink-primary);
+    }
+    .pill-filter.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .meta-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-pill);
+    }
+
+    .cat-chip {
+      background: var(--bg-surface-soft);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .cat-chip:hover {
+      border-color: var(--accent);
+      color: var(--ink-primary);
+    }
+
+    /* Interactive 2-way log drawer buttons */
+    .choice-btn {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-card);
+      color: var(--ink-primary);
+      border-radius: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .choice-btn:hover {
+      border-color: var(--accent);
+    }
+    .choice-btn.selected-complete {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: var(--secondary-ink);
+      font-weight: 700;
+    }
+    .choice-btn.selected-dnf {
+      background: var(--remove-bg);
+      border-color: var(--remove-ink);
+      color: var(--remove-ink);
+      font-weight: 700;
+    }
+
+    .tag-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+    .tag-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .surprise-highlight {
+      border-color: var(--accent) !important;
+      border-width: 2px !important;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+  </style>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Audiobook Shelf" />
+  <meta name="theme-color" content="#FAF6F0" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+</head>
+<body class="antialiased">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background: var(--bg-header); border-color: var(--border-card);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm shrink-0"
+             style="background: var(--accent-soft); border: 1.5px solid var(--border-strong);" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Warm book cover back -->
+            <rect x="3" y="6.5" width="22" height="16.5" rx="3" fill="#B85A3A" />
+            <!-- Left & right cream pages -->
+            <path d="M5 8.5C5 7.67 5.67 7 6.5 7H12.5C13.33 7 14 7.67 14 8.5V21C13.2 20.3 12.1 20 10.8 20H6.5C5.67 20 5 19.33 5 18.5V8.5Z" fill="#FFFDF8" />
+            <path d="M23 8.5C23 7.67 22.33 7 21.5 7H15.5C14.67 7 14 7.67 14 8.5V21C14.8 20.3 15.9 20 17.2 20H21.5C22.33 20 23 19.33 23 18.5V8.5Z" fill="#FFFDF8" />
+            <!-- Center spine crease -->
+            <path d="M14 8V21" stroke="#DFCEB5" stroke-width="1.2" stroke-linecap="round" />
+            <!-- Subtle page lines -->
+            <path d="M7.5 11H11.5M7.5 13.8H11.5M7.5 16.6H10.5" stroke="#DFCEB5" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M16.5 11H20.5M16.5 13.8H20.5M16.5 16.6H19.5" stroke="#DFCEB5" stroke-width="1.2" stroke-linecap="round" />
+            <!-- Cute sage bookmark ribbon peeking out the top right -->
+            <path d="M18.2 4.5H21.2V10.2L19.7 9L18.2 10.2V4.5Z" fill="#3E6656" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display text-lg sm:text-xl font-bold leading-tight tracking-tight truncate flex items-center gap-2" style="color: var(--ink-primary);">
+            <span class="truncate">Mindy's Audiobook Shelf</span>
+            <span id="viewOnlyBadge" class="hidden text-[10px] font-sans font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0"
+                  style="background: var(--gold-soft); color: var(--gold-ink); border: 1px solid var(--note-border);">👀 View Only</span>
+          </h1>
+          <p class="text-xs flex items-center gap-1.5 truncate" style="color: var(--ink-muted);">
+            <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background: var(--secondary);"></span>
+            <span id="syncLabel" class="truncate">Syncing shelf...</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Desktop Tabs + Dark Mode Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <nav class="hidden md:flex items-center gap-1 p-1 rounded-full border shrink-0"
+             style="background: var(--bg-surface); border-color: var(--border-card);">
+          <button onclick="switchTab('pulse')" id="nav-pulse" class="tab-btn active px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap cursor-pointer">
+            🏠 Home
+          </button>
+          <button onclick="switchTab('radar')" id="nav-radar" class="tab-btn px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap cursor-pointer">
+            📚 Libby <span id="navRadarCount" class="opacity-80 text-xs ml-0.5"></span>
+          </button>
+          <button onclick="switchTab('sequels')" id="nav-sequels" class="tab-btn px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap cursor-pointer">
+            📅 Sequels <span id="navSequelsCount" class="opacity-80 text-xs ml-0.5"></span>
+          </button>
+          <button onclick="switchTab('history')" id="nav-history" class="tab-btn px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap cursor-pointer">
+            📖 History <span id="navHistoryCount" class="opacity-80 text-xs ml-0.5"></span>
+          </button>
+        </nav>
+
+        <button type="button" id="editLockBtn" onclick="openEditLockModal()" aria-label="Unlock edit mode" title="Unlock edit mode"
+                class="w-9 h-9 rounded-full flex items-center justify-center text-sm border cursor-pointer shrink-0"
+                style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-muted);">
+          🔒
+        </button>
+
+        <button type="button" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode"
+                class="w-9 h-9 rounded-full flex items-center justify-center text-base border cursor-pointer shrink-0"
+                style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-primary);">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STATUS BANNER ==================== -->
+  <div id="statusBannerWrap" class="hidden max-w-5xl mx-auto px-4 sm:px-6 pt-4">
+    <div class="px-4 py-3 rounded-2xl flex items-center justify-between gap-3 text-xs sm:text-sm font-medium"
+         style="background: var(--secondary-soft); border: 1.5px solid var(--secondary); color: var(--secondary-ink);">
+      <span id="statusBannerText">Saved!</span>
+      <button onclick="dismissBanner()" class="text-xs font-bold underline underline-offset-2 shrink-0 cursor-pointer">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-28 md:pb-12 space-y-7">
+
+    <!-- ============================================================
+         TAB 1: HOME
+         ============================================================ -->
+    <section id="tab-pulse" class="space-y-6">
+
+      <!-- Unified Spotlight Row: Currently Listening + On Deck -->
+      <div id="heroGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Compact Stats Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+        <div class="app-card px-4 py-3 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Logged</div>
+            <div id="statLogged" class="font-display text-2xl font-bold mt-0.5" style="color: var(--ink-primary);">—</div>
+          </div>
+          <span class="text-2xl opacity-85">🎧</span>
+        </div>
+        <button onclick="jumpToRadar('wishlist')" class="app-card app-card-hover px-4 py-3 flex items-center justify-between text-left cursor-pointer">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Wishlist</div>
+            <div id="statWishlist" class="font-display text-2xl font-bold mt-0.5" style="color: var(--accent-ink);">—</div>
+          </div>
+          <span class="text-2xl opacity-85">💛</span>
+        </button>
+        <button onclick="jumpToRadar('hold')" class="app-card app-card-hover px-4 py-3 flex items-center justify-between text-left cursor-pointer">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">Holds</div>
+            <div id="statHolds" class="font-display text-2xl font-bold mt-0.5" style="color: var(--secondary-ink);">—</div>
+          </div>
+          <span class="text-2xl opacity-85">📌</span>
+        </button>
+        <button onclick="switchTab('sequels')" class="app-card app-card-hover px-4 py-3 flex items-center justify-between text-left cursor-pointer">
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">2027 Sequels</div>
+            <div id="statSequels" class="font-display text-2xl font-bold mt-0.5" style="color: var(--gold-ink);">—</div>
+          </div>
+          <span class="text-2xl opacity-85">🗓️</span>
+        </button>
+      </div>
+
+      <!-- ==================== MOOD PICKER ==================== -->
+      <div class="space-y-4">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight" style="color: var(--ink-primary);">
+          What are you in the mood to listen to next?
+        </h2>
+
+        <!-- 6 Mood Category Cards -->
+        <div id="moodGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Mood Suggestions Shelf -->
+        <div id="moodResultsPanel" class="app-card p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col gap-3.5 pb-3.5 divider-rule">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span id="selectedMoodIcon" class="text-2xl">✨</span>
+                  <h3 id="selectedMoodTitle" class="font-display text-xl sm:text-2xl font-bold" style="color: var(--ink-primary);">
+                    Fast, Fun &amp; Witty
+                  </h3>
+                  <span id="selectedMoodCount" class="text-xs font-bold px-2.5 py-0.5 rounded-full"
+                        style="background: var(--accent-soft); color: var(--accent-ink);">8 in Libby</span>
+                </div>
+                <p id="selectedMoodDesc" class="text-xs sm:text-sm mt-1" style="color: var(--ink-secondary);">
+                  Banter, adventure, sharp humor &amp; effortless momentum.
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="surpriseMe()"
+                        class="min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer flex items-center gap-1.5"
+                        style="background: var(--gold-soft); color: var(--gold-ink); border: 1px solid var(--note-border);">
+                  <span>🎲</span><span>Surprise Me!</span>
+                </button>
+                <button id="seeAllLibbyBtn" onclick="openMoodInRadar()"
+                        class="min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer"
+                        style="background: var(--accent); color: #FFFFFF;">
+                  See all in Libby →
+                </button>
+              </div>
+            </div>
+
+            <!-- Calm Segmented Toggle: From My Libby | Fresh Picks (3) -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="inline-flex p-1 rounded-full border"
+                   style="background: var(--bg-surface-soft); border-color: var(--border-card);">
+                <button type="button" onclick="setMoodView('libby')" data-mview="libby"
+                        class="mood-view-btn min-h-[34px] px-3.5 py-1 rounded-full text-xs font-bold cursor-pointer">
+                  📚 From My Libby
+                </button>
+                <button type="button" onclick="setMoodView('fresh')" data-mview="fresh"
+                        class="mood-view-btn min-h-[34px] px-3.5 py-1 rounded-full text-xs font-bold cursor-pointer">
+                  ✨ Fresh Picks (3)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="moodSuggestionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: LIBBY (WISHLIST & HOLDS)
+         ============================================================ -->
+    <section id="tab-radar" class="hidden space-y-5">
+
+      <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight" style="color: var(--ink-primary);">
+        Libby
+      </h2>
+
+      <!-- Filter Control Panel -->
+      <div class="app-card p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <div class="inline-flex p-1 rounded-full border self-start"
+               style="background: var(--bg-surface-soft); border-color: var(--border-card);">
+            <button id="srcBtnAll" onclick="setRadarSource('all')" data-src="all" class="src-btn min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">All (35)</button>
+            <button id="srcBtnHold" onclick="setRadarSource('hold')" data-src="hold" class="src-btn min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">📌 Holds (8)</button>
+            <button id="srcBtnWishlist" onclick="setRadarSource('wishlist')" data-src="wishlist" class="src-btn min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">💛 Wishlist (27)</button>
+          </div>
+
+          <div class="relative flex-1 md:max-w-sm">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm opacity-60">🔍</span>
+            <input id="radarSearch" type="text" oninput="renderRadar()"
+                   placeholder="Search title, author, narrator..."
+                   class="w-full min-h-[42px] pl-9 pr-4 py-2 text-base sm:text-sm rounded-full border outline-none"
+                   style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-primary);" />
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-1.5 flex-wrap" id="radarMoodPills">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Verdict + Library + Sort + Count -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 divider-rule">
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            <select id="filterVerdict" onchange="renderRadar()"
+                    class="min-h-[38px] text-xs font-semibold px-3 py-1.5 rounded-full border outline-none cursor-pointer flex-1 sm:flex-none"
+                    style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-primary);">
+              <option value="all">All Match Scores</option>
+              <option value="top">9–10/10 · Top Picks</option>
+              <option value="strong">7–8/10 · Strong Match</option>
+              <option value="mood">6/10 · Mood Reads</option>
+              <option value="low">≤5/10 · Likely Skip</option>
+            </select>
+
+            <select id="filterLibrary" onchange="renderRadar()"
+                    class="min-h-[38px] text-xs font-semibold px-3 py-1.5 rounded-full border outline-none cursor-pointer flex-1 sm:flex-none"
+                    style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-primary);">
+              <option value="all">All Cards</option>
+              <option value="Active Hold">📌 Active Hold</option>
+              <option value="Santa Clara">🏛️ Santa Clara</option>
+              <option value="SFPL">🏛️ SFPL</option>
+              <option value="Peninsula">🏛️ Peninsula</option>
+              <option value="Berkeley">🏛️ Berkeley</option>
+              <option value="Long Beach">🏛️ Long Beach</option>
+              <option value="NCDL">🏛️ NCDL</option>
+              <option value="Libby">🏛️ Libby</option>
+            </select>
+
+            <select id="filterSort" onchange="renderRadar()"
+                    class="min-h-[38px] text-xs font-semibold px-3 py-1.5 rounded-full border outline-none cursor-pointer flex-1 sm:flex-none"
+                    style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-primary);">
+              <option value="confidence">Sort: Match Score ↓</option>
+              <option value="gr">Sort: Goodreads ★ ↓</option>
+              <option value="p5">Sort: Highest 5★ % ↓</option>
+              <option value="p3">Sort: Lowest 3★ % ↑</option>
+              <option value="runtime">Sort: Shortest Runtime ↑</option>
+              <option value="order">Sort: Sheet Order</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-3 text-xs w-full sm:w-auto">
+            <span id="radarResultCount" class="font-bold" style="color: var(--ink-secondary);">Showing 35 books</span>
+            <button onclick="resetRadarFilters()" class="underline underline-offset-4 font-semibold cursor-pointer" style="color: var(--accent-ink);">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Book Cards Grid -->
+      <div id="radarGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: 2027 SEQUELS
+         ============================================================ -->
+    <section id="tab-sequels" class="hidden space-y-7">
+
+      <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight" style="color: var(--ink-primary);">
+        2027 Sequel Countdown
+      </h2>
+
+      <div class="space-y-3.5">
+        <h3 class="font-display text-xl font-bold" style="color: var(--ink-primary);">🗓️ Upcoming (7)</h3>
+        <div id="upcomingSequelsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="space-y-3.5">
+        <h3 class="font-display text-xl font-bold" style="color: var(--ink-primary);">🎉 Out Now (2026)</h3>
+        <div id="outNowSequelsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 4: HISTORY (REVIEWED & FINISHED BOOKS)
+         ============================================================ -->
+    <section id="tab-history" class="hidden space-y-5">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold leading-tight" style="color: var(--ink-primary);">
+            Listening History
+          </h2>
+          <p class="text-xs sm:text-sm mt-0.5" style="color: var(--ink-secondary);">
+            Your rated &amp; finished listens — 1–10 scores and quick takeaways.
+          </p>
+        </div>
+        <span id="historyResultCount" class="text-xs font-bold px-3 py-1 rounded-full self-start sm:self-auto"
+              style="background: var(--bg-surface-soft); color: var(--ink-secondary); border: 1px solid var(--border-card);">
+          Showing 30 of 186
+        </span>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="app-card p-4 space-y-3">
+        <!-- Outcome Tier Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" id="historyTierPills">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Category Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" id="historyMoodPills">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Search + Sort -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+          <div class="relative flex-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm opacity-60">🔍</span>
+            <input id="historySearch" type="search" oninput="renderHistory()"
+                   placeholder="Search title, author, narrator, or notes..."
+                   class="w-full min-h-[38px] pl-9 pr-4 py-1.5 text-sm rounded-full border outline-none"
+                   style="background: var(--bg-page); border-color: var(--border-card); color: var(--ink-primary);" />
+          </div>
+          <select id="historySort" onchange="renderHistory()"
+                  class="min-h-[38px] text-xs font-semibold px-3 py-1.5 rounded-full border outline-none cursor-pointer"
+                  style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-primary);">
+            <option value="newest">Sort: Newest First</option>
+            <option value="rating">Sort: Highest Rated</option>
+            <option value="oldest">Sort: Oldest First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- History Grid -->
+      <div id="historyGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Show More -->
+      <div id="historyMoreWrap" class="hidden text-center pt-1">
+        <button type="button" onclick="showMoreHistory()"
+                class="min-h-[40px] px-5 py-2 rounded-full text-xs font-bold cursor-pointer"
+                style="background: var(--bg-surface); color: var(--accent-ink); border: 1.5px solid var(--border-strong);">
+          Show More History
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== STICKY MOBILE BOTTOM NAV ==================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 border-t px-1.5 pt-1.5 safe-bottom"
+       style="background: var(--bg-header); border-color: var(--border-card); box-shadow: 0 -4px 16px rgba(45, 34, 24, 0.08);">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button onclick="switchTab('pulse')" id="mnav-pulse" class="mobile-nav-btn active py-2 px-1 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-lg leading-none">🏠</span>
+        <span class="text-[11px] font-bold">Home</span>
+      </button>
+      <button onclick="switchTab('radar')" id="mnav-radar" class="mobile-nav-btn py-2 px-1 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-lg leading-none">📚</span>
+        <span id="mnavRadarLabel" class="text-[11px] font-bold">Libby (36)</span>
+      </button>
+      <button onclick="switchTab('sequels')" id="mnav-sequels" class="mobile-nav-btn py-2 px-1 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-lg leading-none">📅</span>
+        <span class="text-[11px] font-bold">Sequels</span>
+      </button>
+      <button onclick="switchTab('history')" id="mnav-history" class="mobile-nav-btn py-2 px-1 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-lg leading-none">📖</span>
+        <span id="mnavHistoryLabel" class="text-[11px] font-bold">History</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== DATA & APP LOGIC ==================== -->
+  <script>
+    const MOOD_CATEGORIES = [
+      { id: "fun", icon: "✨", label: "Fast, Fun & Witty", short: "Fun & Witty", desc: "Banter, adventure, sharp humor & effortless momentum." },
+      { id: "fantasy", icon: "🐉", label: "Epic Fantasy & Worlds", short: "Epic Fantasy", desc: "Series binges, clever magic, antiheroes & sweeping sagas." },
+      { id: "culture", icon: "🌍", label: "Rich Cultures & Eras", short: "Cultures & Eras", desc: "Non-WWII history, vibrant settings & immersive sense of place." },
+      { id: "twisty", icon: "⚡", label: "Twisty & High-Stakes", short: "Twisty & Gripping", desc: "Page-turning mysteries, smart hooks & propulsive suspense." },
+      { id: "warm", icon: "💛", label: "Warm & Character-Rich", short: "Warm & Heartfelt", desc: "Unforgettable characters, friendship, wit & human connection." },
+      { id: "deep", icon: "🌧️", label: "Deep, Heavy & Real-World", short: "Deep & Real-World", desc: "Powerful tearjerkers, true stories & serious history." },
+      { id: "nonfiction", icon: "🧭", label: "Non-Fiction", short: "Non-Fiction", desc: "True stories, ancient history, real-world discoveries & engaging narration." }
+    ];
+
+    const COMPLETE_RATINGS = [
+      { id: "Loved", label: "❤️ Loved it (4.5–5★)" },
+      { id: "Solid Listen", label: "👍 Solid Listen (3.5–4★)" },
+      { id: "Meh", label: "😐 Meh (2–3★)" }
+    ];
+
+    const COMPLETE_TAGS = [
+      "Fast-paced",
+      "Great narrator",
+      "Funny / witty",
+      "Unpredictable",
+      "Loved the characters",
+      "Slow start",
+      "Want more like this"
+    ];
+
+    const DNF_REASONS = [
+      { id: "Too slow / bored", label: "🐢 Too slow / couldn't get into it" },
+      { id: "Flat characters", label: "🫥 Flat characters / didn't connect" },
+      { id: "Scattered plot", label: "🌀 Scattered / hard to follow" },
+      { id: "Too gory or dark", label: "🩸 Too graphic / gory / disturbing" },
+      { id: "Too sad or heavy", label: "🌧️ Too sad or heavy right now" },
+      { id: "Narrator mismatch", label: "🎙️ Narrator didn't click for me" },
+      { id: "Wrong mood", label: "🔄 Just not in the mood right now" }
+    ];
+
+    const API_URL = "https://script.google.com/macros/s/AKfycbzjoHllfO1XITXJ-ED5zlS4YZ6ZlYIYjDn4-u8NXzK-PMPGqbRlnI6pRPHK3ImyGgeu/exec";
+    const PASSPHRASE_STORAGE_KEY = "shelf_edit_passphrase_v1";
+
+    const INITIAL_DATA = {
+      stats: { logged: 0, wishlist: 0, holds: 0, sequels2027: 0 },
+      current: null,
+      onDeck: [],
+      books: [],
+      freshPicks: [],
+      upcomingSequels: [],
+      outNowSequels: [],
+      history: []
+    };
+
+    // ==================== APP STATE ====================
+    let editPassphrase = "";
+    try { editPassphrase = localStorage.getItem(PASSPHRASE_STORAGE_KEY) || ""; } catch (e) {}
+    let IS_VIEW_ONLY = !Boolean(editPassphrase);
+    let apiLoadError = "";
+
+    function updateEditLockUI() {
+      const btn = document.getElementById("editLockBtn");
+      const badge = document.getElementById("viewOnlyBadge");
+      if (btn) {
+        btn.textContent = IS_VIEW_ONLY ? "🔒" : "🔓";
+        btn.title = IS_VIEW_ONLY ? "Unlock edit mode" : "Edit mode unlocked (click to lock)";
+        btn.setAttribute("aria-label", btn.title);
+      }
+      if (badge) {
+        if (IS_VIEW_ONLY) badge.classList.remove("hidden");
+        else badge.classList.add("hidden");
+      }
+    }
+
+    function openEditLockModal() {
+      const modal = document.getElementById("editLockModal");
+      const form = document.getElementById("editUnlockForm");
+      const unlocked = document.getElementById("editUnlockedPanel");
+      const title = document.getElementById("editModalTitle");
+      const desc = document.getElementById("editModalDesc");
+      const err = document.getElementById("editModalError");
+      const input = document.getElementById("editPassphraseInput");
+      if (err) { err.classList.add("hidden"); err.textContent = ""; }
+      if (IS_VIEW_ONLY) {
+        title.textContent = "Unlock Edit Mode";
+        desc.textContent = "Enter your private passphrase once — this device will remember it automatically.";
+        form.classList.remove("hidden");
+        unlocked.classList.add("hidden");
+        if (input) { input.value = ""; setTimeout(() => input.focus(), 20); }
+      } else {
+        title.textContent = "Edit Mode Active";
+        desc.textContent = "You can complete, DNF, start, and move books directly on this device.";
+        form.classList.add("hidden");
+        unlocked.classList.remove("hidden");
+      }
+      modal.classList.remove("hidden");
+    }
+
+    function closeEditLockModal() {
+      const modal = document.getElementById("editLockModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    async function postApi(action, payload, overridePassphrase) {
+      const pass = overridePassphrase !== undefined ? overridePassphrase : editPassphrase;
+      const resp = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: action, passphrase: pass, payload: payload || {} }),
+        redirect: "follow"
+      });
+      const text = await resp.text();
+      let data;
+      try { data = JSON.parse(text); } catch (e) {
+        throw new Error("Apps Script API not ready yet — finish pasting Audiobook Shelf API.gs.txt and redeploy.");
+      }
+      if (!data || data.ok !== true) {
+        throw new Error((data && data.error) ? data.error : "Sync failed.");
+      }
+      return data;
+    }
+
+    async function submitEditUnlock() {
+      const input = document.getElementById("editPassphraseInput");
+      const err = document.getElementById("editModalError");
+      const btn = document.getElementById("editUnlockSubmitBtn");
+      const candidate = (input ? input.value : "").trim();
+      if (!candidate) {
+        err.textContent = "Please enter your passphrase.";
+        err.classList.remove("hidden");
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+      err.classList.add("hidden");
+      try {
+        await postApi("verify", {}, candidate);
+        editPassphrase = candidate;
+        IS_VIEW_ONLY = false;
+        try { localStorage.setItem(PASSPHRASE_STORAGE_KEY, candidate); } catch (e) {}
+        updateEditLockUI();
+        closeEditLockModal();
+        renderAll();
+        showBanner("🔓 Edit Mode unlocked on this device!");
+      } catch (e) {
+        err.textContent = e && e.message ? e.message : "Incorrect passphrase.";
+        err.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔓 Unlock";
+      }
+    }
+
+    function lockEditMode() {
+      editPassphrase = "";
+      IS_VIEW_ONLY = true;
+      try { localStorage.removeItem(PASSPHRASE_STORAGE_KEY); } catch (e) {}
+      updateEditLockUI();
+      closeEditLockModal();
+      renderAll();
+      showBanner("🔒 Switched to View-Only mode.");
+    }
+    let APP_DATA = JSON.parse(JSON.stringify(INITIAL_DATA));
+    let activeTab = "pulse";
+    let selectedMood = "fun";
+    let moodView = "libby"; // 'libby' | 'fresh'
+    let radarSource = "all";
+    let radarMood = "all";
+    let historyTier = "all";
+    let historyMood = "all";
+    let historyLimit = 30;
+    let highlightedBookId = null;
+
+    // 2-Way Complete / DNF Vertical Drawer State
+    let activeDrawer = null; // null | 'complete' | 'dnf'
+    let drawerActualScore = 9;
+    let drawerDnfScore = null;
+    let drawerDnfPercent = "";
+    let drawerTags = new Set();
+    let drawerDnfReasons = new Set();
+    let drawerNotes = "";
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      activeTab = tab;
+      ["pulse", "radar", "sequels", "history"].forEach(t => {
+        const sec = document.getElementById("tab-" + t);
+        if (sec) sec.classList.toggle("hidden", t !== tab);
+        const dNav = document.getElementById("nav-" + t);
+        const mNav = document.getElementById("mnav-" + t);
+        if (dNav) dNav.classList.toggle("active", t === tab);
+        if (mNav) mNav.classList.toggle("active", t === tab);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function jumpToRadar(sourceFilter, moodFilter, searchText) {
+      radarSource = sourceFilter || "all";
+      radarMood = moodFilter || "all";
+      if (typeof searchText === "string") {
+        document.getElementById("radarSearch").value = searchText;
+      }
+      document.getElementById("filterVerdict").value = "all";
+      document.getElementById("filterLibrary").value = "all";
+      syncRadarControls();
+      renderRadar();
+      switchTab("radar");
+    }
+
+    function openMoodInRadar() {
+      jumpToRadar("all", selectedMood, "");
+    }
+
+    function clickCategoryChip(moodId) {
+      if (activeTab === "pulse") {
+        selectMood(moodId);
+      } else if (activeTab === "history") {
+        setHistoryMood(moodId);
+      } else {
+        jumpToRadar("all", moodId, "");
+      }
+    }
+
+    function showBanner(msg) {
+      document.getElementById("statusBannerText").textContent = msg;
+      document.getElementById("statusBannerWrap").classList.remove("hidden");
+    }
+    function dismissBanner() {
+      document.getElementById("statusBannerWrap").classList.add("hidden");
+    }
+
+    // ==================== SHARED CARD PIECES ====================
+    function renderCategoryChips(moodIds) {
+      return (moodIds || []).map(mid => {
+        const m = MOOD_CATEGORIES.find(x => x.id === mid);
+        return m
+          ? `<button type="button" onclick="clickCategoryChip('${m.id}')" class="cat-chip text-[11px] font-medium px-2.5 py-1">${m.icon} ${m.short}</button>`
+          : "";
+      }).join("");
+    }
+
+    function matchPillStyle(score) {
+      const n = Number(score);
+      if (n >= 9) {
+        return { bg: "var(--secondary-soft)", ink: "var(--secondary-ink)", border: "var(--secondary)" };
+      }
+      if (n >= 7) {
+        return { bg: "var(--accent-soft)", ink: "var(--accent-ink)", border: "var(--accent)" };
+      }
+      if (n >= 6) {
+        return { bg: "var(--gold-soft)", ink: "var(--gold-ink)", border: "var(--gold)" };
+      }
+      return { bg: "var(--remove-bg)", ink: "var(--remove-ink)", border: "var(--remove-border)" };
+    }
+
+    function renderMatchPill(score) {
+      const ms = matchPillStyle(score);
+      return `<span class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0" style="background: ${ms.bg}; color: ${ms.ink}; border: 1px solid ${ms.border};">${score}/10 Match</span>`;
+    }
+
+    function renderMetaRow(narrator, hours, grObj, borderVar = "var(--border-card)") {
+      const hrText = hours ? (typeof hours === "number" ? `${hours} hrs` : hours) : "TBD";
+      const grText = grObj && grObj.avg
+        ? `⭐ ${grObj.avg.toFixed(2)}★ (${grObj.p5}% 5★ · ${grObj.p3}% 3★)`
+        : (typeof grObj === "string" ? `⭐ ${grObj}` : "");
+      return `
+        <div class="flex flex-wrap gap-1.5 text-xs font-medium">
+          <span class="meta-chip px-2.5 py-1" style="border-color: ${borderVar};">🎙️ ${narrator}</span>
+          <span class="meta-chip px-2.5 py-1" style="border-color: ${borderVar};">⏱️ ${hrText}</span>
+          ${grText ? `<span class="meta-chip px-2.5 py-1" style="border-color: ${borderVar};">${grText}</span>` : ""}
+        </div>
+      `;
+    }
+
+    // ==================== 2-WAY INTERACTION: COMPLETE / DNF DRAWER ====================
+    function toggleDrawer(type) {
+      if (activeDrawer === type) {
+        activeDrawer = null;
+      } else {
+        activeDrawer = type;
+        drawerActualScore = 9;
+        drawerDnfScore = null;
+        drawerDnfPercent = "";
+        drawerTags = new Set();
+        drawerDnfReasons = new Set();
+        drawerNotes = "";
+      }
+      renderHero();
+    }
+
+    function selectCompleteScore(n) {
+      drawerActualScore = n;
+      renderHero();
+    }
+
+    function selectDnfScore(n) {
+      drawerDnfScore = (drawerDnfScore === n) ? null : n;
+      renderHero();
+    }
+
+    function selectDnfPercent(pct) {
+      drawerDnfPercent = (String(drawerDnfPercent) === String(pct)) ? "" : String(pct);
+      renderHero();
+    }
+
+    function updateDnfPercentInput(val) {
+      const cleaned = String(val || "").replace(/[^\d]/g, "");
+      if (!cleaned) { drawerDnfPercent = ""; return; }
+      const n = Math.max(1, Math.min(99, parseInt(cleaned, 10)));
+      drawerDnfPercent = String(n);
+    }
+
+    function toggleCompleteTag(tag) {
+      if (drawerTags.has(tag)) drawerTags.delete(tag);
+      else drawerTags.add(tag);
+      renderHero();
+    }
+
+    function toggleDnfReason(rId) {
+      if (drawerDnfReasons.has(rId)) drawerDnfReasons.delete(rId);
+      else drawerDnfReasons.add(rId);
+      renderHero();
+    }
+
+    function updateDrawerNotes(val) {
+      drawerNotes = val;
+    }
+
+    function scoreToOutcomeTier(score) {
+      const n = Number(score);
+      if (n >= 10) return "All-Timer";
+      if (n >= 9) return "Loved";
+      if (n >= 7) return "Solid Listen";
+      return "Meh";
+    }
+
+    let isSavingOutcome = false;
+
+    function submitBookOutcome() {
+      if (isSavingOutcome) return;
+      const book = APP_DATA.current;
+      if (!book) return;
+      const isComplete = activeDrawer === "complete";
+      const actualScore = isComplete ? drawerActualScore : drawerDnfScore;
+      const dnfPctNum = (!isComplete && drawerDnfPercent) ? parseInt(drawerDnfPercent, 10) : null;
+      const payload = {
+        action: activeDrawer,
+        title: book.title,
+        author: book.author,
+        narrator: book.narrator || "",
+        hours: book.hours || "",
+        moods: book.moods || [],
+        matchScore: book.matchScore || "",
+        actualScore: actualScore,
+        dnfPercent: dnfPctNum,
+        gr: book.gr || null,
+        blurb: book.blurb || "",
+        rating: isComplete ? scoreToOutcomeTier(actualScore) : "DNF",
+        tags: isComplete ? Array.from(drawerTags) : Array.from(drawerDnfReasons),
+        notes: drawerNotes.trim(),
+        loggedAt: new Date().toISOString()
+      };
+
+      // Apps Script 2-way write hook
+      isSavingOutcome = true;
+      renderHero();
+      showBanner(`Saving "${book.title}" to Google Sheet...`);
+      postApi("logBookOutcome", payload)
+        .then(function () {
+          isSavingOutcome = false;
+          finishOutcomeUI(payload);
+        })
+        .catch(function (err) {
+          isSavingOutcome = false;
+          renderHero();
+          showBanner("Could not save to Sheet: " + (err && err.message ? err.message : "please try again"));
+        });
+    }
+
+    function formatShortToday() {
+      const d = new Date();
+      const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    }
+
+    function finishOutcomeUI(payload) {
+      if (payload.action !== "dnf") APP_DATA.stats.logged += 1;
+      APP_DATA.books = APP_DATA.books.filter(b => b.title.toLowerCase() !== payload.title.toLowerCase());
+
+      // Automatically move the finished / DNF book card into History!
+      const summaryParts = [];
+      if (payload.notes) summaryParts.push(payload.notes);
+      else if (payload.tags.length) summaryParts.push(payload.tags.join(", ") + ".");
+      const nowIso = new Date().toISOString().slice(0, 10);
+      const isDnf = payload.action === "dnf";
+      const histItem = {
+        id: `hist-live-${Date.now()}`,
+        title: payload.title,
+        author: payload.author || "",
+        dateRaw: nowIso,
+        dateLabel: formatShortToday(),
+        narrator: payload.narrator || "",
+        hours: Number(payload.hours) || 0,
+        gr: payload.gr || null,
+        blurb: payload.blurb || "",
+        isDnf: isDnf,
+        dnfPercent: payload.dnfPercent || null,
+        actualScore: (payload.actualScore !== null && payload.actualScore !== undefined && payload.actualScore !== "") ? Number(payload.actualScore) : null,
+        predictedMatch: payload.matchScore ? String(payload.matchScore) : "",
+        summary: summaryParts.join(" "),
+        moods: (payload.moods && payload.moods.length) ? payload.moods : ["warm"],
+        source: "Shelf App"
+      };
+      APP_DATA.history = [histItem, ...(APP_DATA.history || []).filter(h => (h.title || "").toLowerCase() !== payload.title.toLowerCase())];
+
+      const scoreText = histItem.actualScore !== null ? `${histItem.actualScore}/10` : "";
+      const pctText = histItem.dnfPercent ? ` at ${histItem.dnfPercent}%` : "";
+      const label = isDnf
+        ? `Logged "${payload.title}" as DNF${pctText}${scoreText ? " (" + scoreText + ")" : ""} — moved to 📖 History!`
+        : `✓ Logged "${payload.title}" (${scoreText}) — moved to 📖 History!`;
+
+      const deckList = Array.isArray(APP_DATA.onDeck)
+        ? APP_DATA.onDeck.slice()
+        : (APP_DATA.onDeck && APP_DATA.onDeck.title ? [APP_DATA.onDeck] : []);
+      if (deckList.length > 0) {
+        APP_DATA.current = deckList.shift();
+        APP_DATA.onDeck = deckList;
+        postApi("setCurrentlyListening", { current: APP_DATA.current, onDeck: deckList, fromFresh: false }).catch(function () {});
+      } else {
+        APP_DATA.current = null;
+        APP_DATA.onDeck = [];
+      }
+      activeDrawer = null;
+      renderAll();
+      showBanner(label);
+    }
+
+    function setBookAsCurrent(bookId) {
+      const fromLibby = APP_DATA.books.find(x => x.id === bookId);
+      const fromFresh = (APP_DATA.freshPicks || []).find(x => x.id === bookId);
+      const b = fromLibby || fromFresh;
+      if (!b) return;
+      const promoted = {
+        title: b.title,
+        author: b.author,
+        matchScore: String(b.confidence),
+        highlightTag: (b.recBy && b.recBy !== "2026 Sequel") ? ("Rec by " + b.recBy) : "",
+        narrator: b.audio.narrator,
+        hours: b.audio.hours,
+        gr: b.gr,
+        blurb: b.why,
+        note: b.note || "",
+        moods: b.moods
+      };
+      const prevDeck = Array.isArray(APP_DATA.onDeck)
+        ? APP_DATA.onDeck.slice()
+        : (APP_DATA.onDeck && APP_DATA.onDeck.title ? [APP_DATA.onDeck] : []);
+      const promotedLow = promoted.title.trim().toLowerCase();
+      const filteredDeck = prevDeck.filter(x => x && x.title && x.title.trim().toLowerCase() !== promotedLow);
+      if (APP_DATA.current && APP_DATA.current.title && APP_DATA.current.title.trim().toLowerCase() !== promotedLow) {
+        filteredDeck.unshift(APP_DATA.current);
+      }
+      APP_DATA.onDeck = filteredDeck;
+      APP_DATA.current = promoted;
+      if (fromFresh) {
+        APP_DATA.freshPicks = APP_DATA.freshPicks.filter(x => x.id !== bookId);
+      }
+      activeDrawer = null;
+
+      postApi("setCurrentlyListening", { current: promoted, onDeck: APP_DATA.onDeck, fromFresh: !!fromFresh })
+        .catch(function (err) {
+          showBanner("Saved locally, but Sheet sync failed: " + (err && err.message ? err.message : "check passphrase"));
+        });
+
+      renderAll();
+      switchTab("pulse");
+      showBanner(`🎧 Set "${b.title}" as Currently Listening!`);
+    }
+
+    function moveFreshPick(bookId, target) {
+      const idx = (APP_DATA.freshPicks || []).findIndex(x => x.id === bookId);
+      if (idx === -1) return;
+      const b = APP_DATA.freshPicks[idx];
+      APP_DATA.freshPicks.splice(idx, 1);
+
+      const isHold = target === "hold";
+      const moved = {
+        id: `${target}-moved-${Date.now()}`,
+        source: target,
+        order: 0,
+        title: b.title,
+        author: b.author,
+        verdict: "High-Confidence Keep",
+        confidence: b.confidence || 10,
+        library: isHold ? "Active Hold" : "Libby",
+        holdAction: "",
+        gr: b.gr,
+        audio: b.audio,
+        why: b.why,
+        note: b.note || "",
+        recBy: "",
+        moods: b.moods
+      };
+
+      APP_DATA.books.unshift(moved);
+      if (highlightedBookId === bookId) highlightedBookId = null;
+
+      postApi("moveFreshPick", { action: target, book: moved })
+        .catch(function (err) {
+          showBanner("Could not sync move to Sheet: " + (err && err.message ? err.message : "please reload"));
+        });
+
+      renderAll();
+      const targetLabel = isHold ? "📌 Holds" : "💛 Wishlist";
+      showBanner(`Moved "${b.title}" to ${targetLabel}!`);
+    }
+
+    function moveLibbyBook(bookId, target) {
+      const b = APP_DATA.books.find(x => x.id === bookId);
+      if (!b || b.source === target) return;
+
+      const isHold = target === "hold";
+      if (isHold) {
+        if (b.library && b.library !== "Active Hold") {
+          b.savedLibrary = b.library;
+        }
+        b.source = "hold";
+        b.library = "Active Hold";
+      } else {
+        b.source = "wishlist";
+        b.library = b.savedLibrary || "Libby";
+        b.holdAction = "";
+      }
+
+      postApi("moveLibbyBook", { action: target, book: b })
+        .catch(function (err) {
+          showBanner("Could not sync move to Sheet: " + (err && err.message ? err.message : "please reload"));
+        });
+
+      renderAll();
+      const targetLabel = isHold ? "📌 Holds" : "💛 Wishlist";
+      showBanner(`Moved "${b.title}" to ${targetLabel}!`);
+    }
+
+    function promoteOnDeck(idx = 0) {
+      const deckList = Array.isArray(APP_DATA.onDeck)
+        ? APP_DATA.onDeck.slice()
+        : (APP_DATA.onDeck && APP_DATA.onDeck.title ? [APP_DATA.onDeck] : []);
+      if (!deckList.length || idx < 0 || idx >= deckList.length) return;
+      const chosen = deckList.splice(idx, 1)[0];
+      const prevCurrent = APP_DATA.current;
+      APP_DATA.current = chosen;
+      if (prevCurrent && prevCurrent.title) {
+        deckList.unshift(prevCurrent);
+      }
+      APP_DATA.onDeck = deckList;
+      activeDrawer = null;
+
+      postApi("swapCurrentAndOnDeck", { current: APP_DATA.current, onDeck: APP_DATA.onDeck })
+        .catch(function (err) {
+          showBanner("Could not save swap to Sheet: " + (err && err.message ? err.message : "please try again"));
+        });
+
+      renderHero();
+      showBanner(`🎧 Switched to "${APP_DATA.current.title}"!`);
+    }
+
+    function removeFromShelf(idx) {
+      const deckList = Array.isArray(APP_DATA.onDeck)
+        ? APP_DATA.onDeck.slice()
+        : (APP_DATA.onDeck && APP_DATA.onDeck.title ? [APP_DATA.onDeck] : []);
+      if (idx < 0 || idx >= deckList.length) return;
+      const removed = deckList.splice(idx, 1)[0];
+      APP_DATA.onDeck = deckList;
+
+      postApi("swapCurrentAndOnDeck", { current: APP_DATA.current, onDeck: APP_DATA.onDeck })
+        .catch(function (err) {
+          showBanner("Could not sync shelf removal: " + (err && err.message ? err.message : "please try again"));
+        });
+
+      renderHero();
+      showBanner(`Removed "${removed.title}" from your shelf.`);
+    }
+
+    function renderOutcomeDrawer() {
+      if (!activeDrawer) return "";
+
+      if (activeDrawer === "complete") {
+        const scoreBtns = [1,2,3,4,5,6,7,8,9,10].map(n => `
+          <button type="button" onclick="selectCompleteScore(${n})"
+                  class="choice-btn min-h-[40px] py-2 text-sm text-center font-bold ${drawerActualScore === n ? 'selected-complete' : ''}">
+            ${n}
+          </button>
+        `).join("");
+
+        const tagBtns = COMPLETE_TAGS.map(t => `
+          <button type="button" onclick="toggleCompleteTag('${t}')"
+                  class="tag-btn min-h-[36px] px-3 py-1.5 text-xs font-semibold ${drawerTags.has(t) ? 'selected' : ''}">
+            ${drawerTags.has(t) ? '✓ ' : '+ '}${t}
+          </button>
+        `).join("");
+
+        return `
+          <div class="mt-3 p-4 rounded-2xl space-y-3.5" style="background: var(--bg-surface); border: 1px solid var(--btn-complete-border);">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--secondary-ink);">✓ Finish &amp; Log Thoughts</span>
+              <button type="button" onclick="toggleDrawer('complete')" class="text-xs font-semibold underline cursor-pointer" style="color: var(--ink-muted);">Close</button>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold" style="color: var(--ink-secondary);">Your rating (1–10):</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full" style="background: var(--secondary-soft); color: var(--secondary-ink);">${drawerActualScore}/10 Actual</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5">${scoreBtns}</div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-semibold" style="color: var(--ink-secondary);">Quick thoughts (optional, tap any):</div>
+              <div class="flex flex-wrap gap-1.5">${tagBtns}</div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold block" style="color: var(--ink-secondary);">🎙️ Dictate or type your thoughts:</label>
+              <textarea rows="3" oninput="updateDrawerNotes(this.value)"
+                        placeholder="Tap your keyboard mic to talk through pacing, narrator, characters, or ending..."
+                        class="w-full p-3 text-base sm:text-sm rounded-xl border outline-none"
+                        style="background: var(--bg-page); border-color: var(--border-strong); color: var(--ink-primary);">${drawerNotes}</textarea>
+            </div>
+
+            <button type="button" onclick="submitBookOutcome()" ${isSavingOutcome ? "disabled" : ""}
+                    class="w-full min-h-[42px] rounded-full text-xs sm:text-sm font-semibold cursor-pointer ${isSavingOutcome ? 'opacity-60' : ''}"
+                    style="background: var(--btn-complete-active); color: #FFFFFF;">
+              ${isSavingOutcome ? "Saving..." : `Save Completed Book (${drawerActualScore}/10)`}
+            </button>
+          </div>
+        `;
+      }
+
+      // DNF vertical dropdown (soft warm taupe/linen tones + optional % finished + optional 1-10 rating)
+      const pctPills = [10, 20, 30, 40, 50, 60].map(p => `
+        <button type="button" onclick="selectDnfPercent(${p})"
+                class="tag-btn min-h-[34px] px-2.5 py-1 text-xs font-semibold ${String(drawerDnfPercent) === String(p) ? 'selected' : ''}">
+          ${p}%
+        </button>
+      `).join("");
+
+      const dnfScoreBtns = [1, 2, 3, 4, 5, 6].map(n => `
+        <button type="button" onclick="selectDnfScore(${n})"
+                class="tag-btn min-h-[34px] px-2.5 py-1 text-xs font-bold ${drawerDnfScore === n ? 'selected' : ''}">
+          ${n}
+        </button>
+      `).join("");
+
+      const reasonBtns = DNF_REASONS.map(r => `
+        <button type="button" onclick="toggleDnfReason('${r.id}')"
+                class="choice-btn min-h-[42px] w-full px-3.5 py-2 text-sm flex items-center justify-between ${drawerDnfReasons.has(r.id) ? 'selected-dnf' : ''}">
+          <span>${r.label}</span>
+          <span>${drawerDnfReasons.has(r.id) ? '✓' : ''}</span>
+        </button>
+      `).join("");
+
+      return `
+        <div class="mt-3 p-4 rounded-2xl space-y-3.5" style="background: var(--bg-surface); border: 1px solid var(--btn-dnf-border);">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--btn-dnf-ink);">DNF · What Wasn't Clicking?</span>
+            <button type="button" onclick="toggleDrawer('dnf')" class="text-xs font-semibold underline cursor-pointer" style="color: var(--ink-muted);">Close</button>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold" style="color: var(--ink-secondary);">How far did you get? (optional, % finished)</div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${pctPills}
+              <input type="text" inputmode="numeric" maxlength="2" value="${drawerDnfPercent}"
+                     oninput="updateDnfPercentInput(this.value)"
+                     placeholder="Other %"
+                     class="w-20 min-h-[34px] px-2.5 py-1 text-xs rounded-full border outline-none text-center"
+                     style="background: var(--bg-page); border-color: var(--border-strong); color: var(--ink-primary);" />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold" style="color: var(--ink-secondary);">Rating (optional — leave blank to skip):</div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="selectDnfScore(null)"
+                      class="tag-btn min-h-[34px] px-3 py-1 text-xs font-semibold ${drawerDnfScore === null ? 'selected' : ''}">
+                No score
+              </button>
+              ${dnfScoreBtns}
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold" style="color: var(--ink-secondary);">Tap all that apply:</div>
+            <div class="flex flex-col gap-2">${reasonBtns}</div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-xs font-semibold block" style="color: var(--ink-secondary);">🎙️ Dictate or type why you stopped:</label>
+            <textarea rows="3" oninput="updateDrawerNotes(this.value)"
+                      placeholder="Tap your keyboard mic (e.g., pacing dragged, narrator felt flat)..."
+                      class="w-full p-3 text-base sm:text-sm rounded-xl border outline-none"
+                      style="background: var(--bg-page); border-color: var(--border-strong); color: var(--ink-primary);">${drawerNotes}</textarea>
+          </div>
+
+          <button type="button" onclick="submitBookOutcome()" ${isSavingOutcome ? "disabled" : ""}
+                  class="w-full min-h-[42px] rounded-full text-xs sm:text-sm font-semibold cursor-pointer ${isSavingOutcome ? 'opacity-60' : ''}"
+                  style="background: var(--btn-dnf-active); color: #FFFFFF;">
+            ${isSavingOutcome ? "Saving..." : "Save DNF to Log"}
+          </button>
+        </div>
+      `;
+    }
+
+    // ==================== TAB 1: UNIFIED HERO CARDS ====================
+    let isInitialLiveSync = false;
+
+    function renderHero() {
+      const c = APP_DATA.current;
+      const deckList = Array.isArray(APP_DATA.onDeck)
+        ? APP_DATA.onDeck.filter(x => x && x.title)
+        : (APP_DATA.onDeck && APP_DATA.onDeck.title ? [APP_DATA.onDeck] : []);
+      const grid = document.getElementById("heroGrid");
+
+      if (isInitialLiveSync) {
+        grid.innerHTML = `
+          <article class="hero-card p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-2 lg:col-span-2">
+            <div class="text-2xl">📚</div>
+            <h2 class="font-display text-lg sm:text-xl font-bold" style="color: var(--ink-primary);">Syncing your shelf...</h2>
+            <p class="text-xs sm:text-sm" style="color: var(--ink-secondary);">Loading your latest Libby &amp; listening log.</p>
+          </article>
+        `;
+        return;
+      }
+
+      if (apiLoadError) {
+        grid.innerHTML = `
+          <article class="hero-card p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3 lg:col-span-2">
+            <div class="text-3xl">🔌</div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold" style="color: var(--ink-primary);">Almost ready to sync!</h2>
+            <p class="text-sm max-w-md" style="color: var(--ink-secondary);">${apiLoadError}</p>
+            <button type="button" onclick="isInitialLiveSync=true;renderHero();loadDashboardData();"
+                    class="min-h-[40px] px-5 py-2 rounded-full text-xs font-semibold cursor-pointer"
+                    style="background: var(--btn-complete-active); color: #FFFFFF;">
+              ↻ Retry Sync
+            </button>
+          </article>
+        `;
+        return;
+      }
+
+      if (!c) {
+        grid.innerHTML = `
+          <article class="hero-card p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3 lg:col-span-2">
+            <div class="text-3xl">🎧</div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold" style="color: var(--ink-primary);">${IS_VIEW_ONLY ? "Between listens right now" : "Ready for your next listen"}</h2>
+            <p class="text-sm max-w-md" style="color: var(--ink-secondary);">${IS_VIEW_ONLY ? "Browse Mindy's Libby shelf, Fresh Picks, or History below." : "Pick a mood below or tap <strong>🎧 Start</strong> on any book in Libby or Fresh Picks to put it on your shelf."}</p>
+            <div class="flex items-center gap-2 flex-wrap justify-center pt-1">
+              <button onclick="jumpToRadar('all')" class="min-h-[40px] px-5 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background: var(--btn-complete-active); color: #FFFFFF;">
+                Browse Libby →
+              </button>
+              <button onclick="switchTab('history')" class="min-h-[40px] px-5 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--border-strong);">
+                📖 View History
+              </button>
+            </div>
+          </article>
+        `;
+        return;
+      }
+
+      const onDeckHtml = deckList.length ? deckList.map((d, idx) => `
+        <article class="deck-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold stamp-badge"
+                    style="background: var(--secondary-soft); color: var(--secondary-ink); border: 1px solid var(--secondary);">
+                ✨ On Shelf · Ready to Go
+              </span>
+              ${renderMatchPill(d.matchScore)}
+            </div>
+
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold leading-snug" style="color: var(--ink-primary);">${d.title}</h2>
+              <p class="text-sm font-medium mt-0.5" style="color: var(--ink-secondary);">
+                by ${d.author}
+                ${d.highlightTag ? `<span class="text-[11px] font-semibold ml-1.5 px-2 py-0.5 rounded-full inline-block mt-1 sm:mt-0" style="background: var(--gold-soft); color: var(--gold-ink);">${d.highlightTag}</span>` : ""}
+              </p>
+            </div>
+
+            ${renderMetaRow(d.narrator, d.hours, d.gr, "var(--deck-border)")}
+
+            <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">${d.blurb}</p>
+
+            ${d.note ? `
+              <p class="text-xs leading-snug px-3 py-2 rounded-xl"
+                 style="background: var(--note-bg); border: 1px solid var(--note-border); color: var(--note-ink);">
+                <strong>Note:</strong> ${d.note}
+              </p>
+            ` : ""}
+          </div>
+
+          <div class="pt-3 divider-rule flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 flex-wrap">${renderCategoryChips(d.moods)}</div>
+            ${IS_VIEW_ONLY ? "" : `
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="promoteOnDeck(${idx})"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+                        style="background: var(--btn-complete-active); color: #FFFFFF;">
+                  🎧 Start Listening
+                </button>
+                <button type="button" onclick="removeFromShelf(${idx})" title="Remove from shelf"
+                        class="px-2.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+                        style="background: var(--bg-surface); color: var(--ink-muted); border: 1px solid var(--border-subtle);">
+                  ✕
+                </button>
+              </div>
+            `}
+          </div>
+        </article>
+      `).join("") : (IS_VIEW_ONLY ? "" : `
+        <article class="deck-card p-6 flex flex-col items-center justify-center text-center gap-3">
+          <div class="text-3xl">📚</div>
+          <h3 class="font-display text-xl font-bold" style="color: var(--ink-primary);">Pick your next listen</h3>
+          <p class="text-sm max-w-sm" style="color: var(--ink-secondary);">Choose a mood below or browse Libby.</p>
+          <button onclick="jumpToRadar('all')" class="min-h-[40px] px-5 py-2 rounded-full text-xs font-semibold cursor-pointer" style="background: var(--btn-complete-active); color: #FFFFFF;">
+            Browse Libby →
+          </button>
+        </article>
+      `);
+
+      grid.innerHTML = `
+        <!-- Currently Listening -->
+        <article class="hero-card p-5 sm:p-6 flex flex-col justify-between gap-4${(!deckList.length && IS_VIEW_ONLY) ? ' lg:col-span-2' : ''}">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold stamp-badge"
+                    style="background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent);">
+                🎧 Currently Listening
+              </span>
+              ${renderMatchPill(c.matchScore)}
+            </div>
+
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold leading-snug" style="color: var(--ink-primary);">${c.title}</h2>
+              <p class="text-sm font-medium mt-0.5" style="color: var(--ink-secondary);">
+                by ${c.author}
+                ${c.highlightTag ? `<span class="text-[11px] font-semibold ml-1.5 px-2 py-0.5 rounded-full inline-block mt-1 sm:mt-0" style="background: var(--gold-soft); color: var(--gold-ink);">${c.highlightTag}</span>` : ""}
+              </p>
+            </div>
+
+            ${renderMetaRow(c.narrator, c.hours, c.gr, "var(--hero-border)")}
+
+            <p class="text-sm leading-relaxed" style="color: var(--ink-secondary);">${c.blurb}</p>
+
+            ${c.note ? `
+              <p class="text-xs leading-snug px-3 py-2 rounded-xl"
+                 style="background: var(--note-bg); border: 1px solid var(--note-border); color: var(--note-ink);">
+                <strong>Note:</strong> ${c.note}
+              </p>
+            ` : ""}
+          </div>
+
+          <div class="space-y-1">
+            <div class="pt-3 divider-rule flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">${renderCategoryChips(c.moods)}</div>
+              ${IS_VIEW_ONLY ? "" : `
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="toggleDrawer('complete')"
+                          class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+                          style="background: ${activeDrawer === 'complete' ? 'var(--btn-complete-active)' : 'var(--btn-complete-bg)'}; color: ${activeDrawer === 'complete' ? '#FFFFFF' : 'var(--btn-complete-ink)'}; border: 1px solid var(--btn-complete-border);">
+                    ✓ Complete
+                  </button>
+                  <button type="button" onclick="toggleDrawer('dnf')"
+                          class="px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
+                          style="background: ${activeDrawer === 'dnf' ? 'var(--btn-dnf-active)' : 'var(--btn-dnf-bg)'}; color: ${activeDrawer === 'dnf' ? '#FFFFFF' : 'var(--btn-dnf-ink)'}; border: 1px solid var(--btn-dnf-border);">
+                    ✕ DNF
+                  </button>
+                </div>
+              `}
+            </div>
+            ${IS_VIEW_ONLY ? "" : renderOutcomeDrawer()}
+          </div>
+        </article>
+
+        ${onDeckHtml}
+      `;
+    }
+
+    // ==================== UNIFIED BOOK CARD ====================
+    function renderBookCard(b, prefix = "radar") {
+      const isHold = b.source === "hold";
+      const isFresh = b.source === "fresh";
+      const isHighlight = highlightedBookId === b.id && prefix === "mood";
+      const locLabel = isHold
+        ? (b.holdAction ? `📌 ${b.holdAction}` : "📌 Hold")
+        : `🏛️ ${b.library}`;
+
+      const footerActions = IS_VIEW_ONLY ? (
+        isFresh ? `<span class="text-[11px] font-semibold" style="color: var(--ink-muted);">✨ Fresh Pick</span>`
+                : `<span class="text-[11px] font-semibold" style="color: var(--ink-muted);">${locLabel}</span>`
+      ) : (isFresh ? `
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" onclick="moveFreshPick('${b.id}', 'wishlist')"
+                      class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer"
+                      style="background: var(--gold-soft); color: var(--gold-ink); border: 1px solid var(--note-border);">
+                + Wishlist
+              </button>
+              <button type="button" onclick="moveFreshPick('${b.id}', 'hold')"
+                      class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer"
+                      style="background: var(--secondary-soft); color: var(--secondary-ink); border: 1px solid #C6D8CE;">
+                + Holds
+              </button>
+              <button type="button" onclick="setBookAsCurrent('${b.id}')"
+                      class="text-[11px] font-bold px-2.5 py-1 rounded-full cursor-pointer"
+                      style="background: var(--bg-surface-soft); color: var(--accent-ink); border: 1px solid var(--border-strong);">
+                🎧 Start
+              </button>
+            </div>
+      ` : `
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[11px] font-semibold mr-1" style="color: var(--ink-muted);">${locLabel}</span>
+              ${isHold ? `
+                <button type="button" onclick="moveLibbyBook('${b.id}', 'wishlist')"
+                        class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer"
+                        style="background: var(--gold-soft); color: var(--gold-ink); border: 1px solid var(--note-border);">
+                  → Wishlist
+                </button>
+              ` : `
+                <button type="button" onclick="moveLibbyBook('${b.id}', 'hold')"
+                        class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer"
+                        style="background: var(--secondary-soft); color: var(--secondary-ink); border: 1px solid #C6D8CE;">
+                  → Holds
+                </button>
+              `}
+              <button type="button" onclick="setBookAsCurrent('${b.id}')"
+                      class="text-[11px] font-bold px-2.5 py-1 rounded-full cursor-pointer"
+                      style="background: var(--bg-surface-soft); color: var(--accent-ink); border: 1px solid var(--border-strong);">
+                🎧 Start
+              </button>
+            </div>
+      `);
+
+      return `
+        <article id="card-${prefix}-${b.id}" class="app-card app-card-hover p-5 flex flex-col justify-between gap-3.5 ${isHighlight ? 'surprise-highlight' : ''}">
+          <div class="space-y-3">
+            <!-- Top Row: Title & Author + Colored Match Pill -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h4 class="font-display text-lg sm:text-xl font-bold leading-snug" style="color: var(--ink-primary);">${b.title}</h4>
+                <p class="text-sm font-medium mt-0.5" style="color: var(--ink-secondary);">
+                  by ${b.author}
+                  ${b.recBy ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold inline-block" style="background: var(--gold-soft); color: var(--gold-ink);">${b.recBy === '2026 Sequel' ? '✨ 2026 Sequel' : '💌 Rec by ' + b.recBy}</span>` : ''}
+                </p>
+              </div>
+              ${renderMatchPill(b.confidence)}
+            </div>
+
+            <!-- Metadata Pills -->
+            ${renderMetaRow(b.audio.narrator, b.audio.hours, b.gr)}
+
+            <!-- Blurb -->
+            <p class="text-xs sm:text-[13.5px] leading-relaxed" style="color: var(--ink-secondary);">
+              ${b.why}
+            </p>
+
+            <!-- Selective Note (only when needed) -->
+            ${b.note ? `
+              <p class="text-xs leading-snug px-3 py-2 rounded-xl"
+                 style="background: var(--note-bg); border: 1px solid var(--note-border); color: var(--note-ink);">
+                <strong>Note:</strong> ${b.note}
+              </p>
+            ` : ''}
+          </div>
+
+          <!-- Footer: Category Labels + Actions -->
+          <div class="pt-3 divider-rule flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 flex-wrap">${renderCategoryChips(b.moods)}</div>
+            ${footerActions}
+          </div>
+        </article>
+      `;
+    }
+
+    // ==================== TAB 1: MOOD PICKER ====================
+    function renderMoodPicker() {
+      const grid = document.getElementById("moodGrid");
+      grid.innerHTML = MOOD_CATEGORIES.map(m => {
+        const count = APP_DATA.books.filter(b => b.moods.includes(m.id) && b.confidence >= 6).length;
+        const isSel = selectedMood === m.id;
+        return `
+          <button onclick="selectMood('${m.id}')" class="mood-card ${isSel ? 'selected' : ''} p-4 text-left flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shrink-0"
+                 style="background: ${isSel ? 'var(--bg-surface)' : 'var(--bg-surface-soft)'}; border: 1px solid var(--border-card);">
+              ${m.icon}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display font-bold text-base leading-tight" style="color: var(--ink-primary);">${m.label}</h3>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0"
+                      style="background: ${isSel ? 'var(--accent)' : 'var(--bg-surface-soft)'}; color: ${isSel ? '#FFFFFF' : 'var(--ink-secondary)'};">
+                  ${count}
+                </span>
+              </div>
+              <p class="text-xs mt-1 leading-snug" style="color: var(--ink-secondary);">${m.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      renderMoodSuggestions();
+    }
+
+    function getMoodRankedBooks(moodId) {
+      const waitSeq = new Set(["Vengeful", "Victorious"]);
+      return APP_DATA.books
+        .filter(b => b.moods.includes(moodId) && b.confidence >= 6)
+        .sort((a, b) => {
+          const penA = waitSeq.has(a.title) ? 1.5 : 0;
+          const penB = waitSeq.has(b.title) ? 1.5 : 0;
+          const scoreA = a.confidence - penA + (a.source === "hold" ? 0.25 : 0);
+          const scoreB = b.confidence - penB + (b.source === "hold" ? 0.25 : 0);
+          if (scoreB !== scoreA) return scoreB - scoreA;
+          return (b.gr.p5 || 0) - (a.gr.p5 || 0);
+        });
+    }
+
+    function getFreshPicksForMood(moodId) {
+      return (APP_DATA.freshPicks || []).filter(b => b.freshCategory === moodId);
+    }
+
+    function selectMood(moodId) {
+      selectedMood = moodId;
+      highlightedBookId = null;
+      renderMoodPicker();
+    }
+
+    function setMoodView(view) {
+      moodView = view;
+      highlightedBookId = null;
+      renderMoodSuggestions();
+    }
+
+    function syncMoodViewButtons() {
+      const freshCount = getFreshPicksForMood(selectedMood).length;
+      document.querySelectorAll(".mood-view-btn").forEach(btn => {
+        const active = btn.dataset.mview === moodView;
+        if (btn.dataset.mview === "fresh") {
+          btn.textContent = `✨ Fresh Picks (${freshCount})`;
+          btn.style.background = active ? "var(--secondary)" : "transparent";
+        } else {
+          btn.style.background = active ? "var(--accent)" : "transparent";
+        }
+        btn.style.color = active ? "#FFFFFF" : "var(--ink-secondary)";
+      });
+    }
+
+    function renderMoodSuggestions() {
+      const m = MOOD_CATEGORIES.find(x => x.id === selectedMood);
+      const allInMood = APP_DATA.books.filter(b => b.moods.includes(selectedMood));
+      const freshList = getFreshPicksForMood(selectedMood);
+      const ranked = getMoodRankedBooks(selectedMood);
+      const shown = moodView === "fresh" ? freshList : ranked.slice(0, 4);
+
+      syncMoodViewButtons();
+
+      document.getElementById("selectedMoodIcon").textContent = m.icon;
+      document.getElementById("selectedMoodTitle").textContent = m.label;
+
+      const countPill = document.getElementById("selectedMoodCount");
+      if (moodView === "fresh") {
+        countPill.textContent = `${freshList.length} Fresh Picks`;
+        countPill.style.background = "var(--secondary-soft)";
+        countPill.style.color = "var(--secondary-ink)";
+      } else {
+        countPill.textContent = `${allInMood.length} in Libby`;
+        countPill.style.background = "var(--accent-soft)";
+        countPill.style.color = "var(--accent-ink)";
+      }
+
+      document.getElementById("selectedMoodDesc").textContent = m.desc;
+      document.getElementById("seeAllLibbyBtn").classList.toggle("hidden", moodView === "fresh");
+
+      const grid = document.getElementById("moodSuggestionsGrid");
+      if (moodView === "fresh" && !shown.length) {
+        grid.innerHTML = `
+          <div class="app-card p-8 text-center md:col-span-2 space-y-2">
+            <div class="text-2xl">✨</div>
+            <p class="font-display text-lg font-bold" style="color: var(--ink-primary);">All Fresh Picks moved in ${m.label}</p>
+            <p class="text-xs" style="color: var(--ink-muted);">Ask in chat anytime for 3 more picks, or switch back to From My Libby.</p>
+            <button type="button" onclick="setMoodView('libby')" class="mt-2 px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer" style="background: var(--accent); color: #FFFFFF;">
+              View From My Libby
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = shown.map(b => renderBookCard(b, "mood")).join("");
+    }
+
+    function surpriseMe() {
+      const pool = moodView === "fresh"
+        ? getFreshPicksForMood(selectedMood)
+        : getMoodRankedBooks(selectedMood).slice(0, 4);
+      if (!pool.length) return;
+      let pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && pick.id === highlightedBookId) {
+        pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+      }
+      highlightedBookId = pick.id;
+      renderMoodSuggestions();
+    }
+
+    // ==================== TAB 2: LIBBY ====================
+    function setRadarSource(src) {
+      radarSource = src;
+      syncRadarControls();
+      renderRadar();
+    }
+
+    function setRadarMood(mId) {
+      radarMood = mId;
+      syncRadarControls();
+      renderRadar();
+    }
+
+    function resetRadarFilters() {
+      radarSource = "all";
+      radarMood = "all";
+      document.getElementById("radarSearch").value = "";
+      document.getElementById("filterVerdict").value = "all";
+      document.getElementById("filterLibrary").value = "all";
+      document.getElementById("filterSort").value = "confidence";
+      syncRadarControls();
+      renderRadar();
+    }
+
+    function syncRadarControls() {
+      document.querySelectorAll(".src-btn").forEach(btn => {
+        const active = btn.dataset.src === radarSource;
+        btn.style.background = active ? "var(--accent)" : "transparent";
+        btn.style.color = active ? "#FFFFFF" : "var(--ink-secondary)";
+      });
+
+      document.getElementById("radarMoodPills").innerHTML = `
+        <button onclick="setRadarMood('all')" class="pill-filter min-h-[34px] ${radarMood === 'all' ? 'active' : ''} px-3 py-1.5 text-xs font-semibold cursor-pointer">
+          All Categories
+        </button>
+      ` + MOOD_CATEGORIES.map(m => `
+        <button onclick="setRadarMood('${m.id}')" class="pill-filter min-h-[34px] ${radarMood === m.id ? 'active' : ''} px-3 py-1.5 text-xs font-semibold cursor-pointer">
+          ${m.icon} ${m.short}
+        </button>
+      `).join("");
+    }
+
+    function matchesTier(conf, tier) {
+      if (tier === "all") return true;
+      if (tier === "top") return conf >= 9;
+      if (tier === "strong") return conf >= 7 && conf <= 8;
+      if (tier === "mood") return conf === 6;
+      if (tier === "low") return conf <= 5;
+      return true;
+    }
+
+    function renderRadar() {
+      const q = (document.getElementById("radarSearch").value || "").trim().toLowerCase();
+      const tier = document.getElementById("filterVerdict").value;
+      const library = document.getElementById("filterLibrary").value;
+      const sort = document.getElementById("filterSort").value;
+
+      let list = APP_DATA.books.filter(b => {
+        if (radarSource !== "all" && b.source !== radarSource) return false;
+        if (radarMood !== "all" && !b.moods.includes(radarMood)) return false;
+        if (!matchesTier(b.confidence, tier)) return false;
+        if (library !== "all" && b.library !== library) return false;
+        if (q) {
+          const hay = `${b.title} ${b.author} ${b.audio.narrator} ${b.why} ${b.note} ${b.recBy} ${b.library}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sort === "confidence") return b.confidence - a.confidence || (b.gr.p5 || 0) - (a.gr.p5 || 0);
+        if (sort === "gr") return (b.gr.avg || 0) - (a.gr.avg || 0);
+        if (sort === "p5") return (b.gr.p5 || 0) - (a.gr.p5 || 0);
+        if (sort === "p3") return (a.gr.p3 || 99) - (b.gr.p3 || 99);
+        if (sort === "runtime") return (a.audio.hours || 99) - (b.audio.hours || 99);
+        return (a.source === b.source ? a.order - b.order : (a.source === "hold" ? -1 : 1));
+      });
+
+      document.getElementById("radarResultCount").textContent =
+        `Showing ${list.length} of ${APP_DATA.books.length}`;
+
+      const grid = document.getElementById("radarGrid");
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="app-card p-10 text-center md:col-span-2 space-y-2">
+            <div class="text-3xl">📚</div>
+            <p class="font-display text-lg font-bold" style="color: var(--ink-primary);">No books match those filters</p>
+            <p class="text-xs" style="color: var(--ink-muted);">Try clearing a category, library card, or search filter.</p>
+            <button onclick="resetRadarFilters()" class="mt-2 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer" style="background: var(--accent); color: #fff;">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(b => renderBookCard(b, "radar")).join("");
+    }
+
+    // ==================== TAB 3: 2027 SEQUELS ====================
+    function daysUntil(dateStr) {
+      if (!dateStr) return null;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = new Date(dateStr + "T00:00:00");
+      return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function findInLibbyByTitle(title) {
+      const key = (title || "").trim().toLowerCase();
+      return (APP_DATA.books || []).find(b => (b.title || "").trim().toLowerCase() === key) || null;
+    }
+
+    function parseHoursValue(raw) {
+      const m = String(raw || "").match(/(\d+(?:\.\d+)?)/);
+      return m ? parseFloat(m[1]) : 0;
+    }
+
+    function moveSequelToLibby(listType, idx, target) {
+      const srcList = listType === "outNow" ? APP_DATA.outNowSequels : APP_DATA.upcomingSequels;
+      const s = srcList && srcList[idx];
+      if (!s) return;
+
+      const existing = findInLibbyByTitle(s.title);
+      if (existing) {
+        if (existing.source !== target) {
+          moveLibbyBook(existing.id, target);
+        }
+        return;
+      }
+
+      const isHold = target === "hold";
+      const moved = {
+        id: `${target}-seq-${Date.now()}`,
+        source: target,
+        order: 0,
+        title: s.title,
+        author: s.author,
+        verdict: "High-Confidence Keep",
+        confidence: Number(s.matchScore) || 10,
+        library: isHold ? "Active Hold" : "Libby",
+        holdAction: "",
+        gr: typeof s.gr === "object" && s.gr ? s.gr : { avg: 0, p5: 0, p4: 0, p3: 0, count: "" },
+        audio: { narrator: s.narrator || "TBD", hours: parseHoursValue(s.hours), format: "Solo" },
+        why: s.note || `${s.series} by ${s.author}.`,
+        note: s.dateLabel ? `Release: ${s.dateLabel}.` : "",
+        recBy: "",
+        moods: s.moods || ["fantasy"]
+      };
+
+      APP_DATA.books.unshift(moved);
+
+      postApi("moveFreshPick", { action: target, book: moved })
+        .catch(function (err) {
+          showBanner("Could not sync sequel to Sheet: " + (err && err.message ? err.message : "please reload"));
+        });
+
+      renderAll();
+      const targetLabel = isHold ? "📌 Holds" : "💛 Wishlist";
+      showBanner(`Added "${s.title}" to ${targetLabel}!`);
+    }
+
+    function renderSequelLibbyActions(s, listType, idx) {
+      const existing = findInLibbyByTitle(s.title);
+      if (existing) {
+        const isHold = existing.source === "hold";
+        return `
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-semibold" style="color: var(--ink-muted);">${isHold ? "📌 On Hold" : "💛 In Wishlist"}</span>
+            ${IS_VIEW_ONLY ? "" : (isHold ? `
+              <button type="button" onclick="moveLibbyBook('${existing.id}', 'wishlist')"
+                      class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer"
+                      style="background: var(--gold-soft); color: var(--gold-ink); border: 1px solid var(--note-border);">
+                → Wishlist
+              </button>
+            ` : `
+              <button type="button" onclick="moveLibbyBook('${existing.id}', 'hold')"
+                      class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer"
+                      style="background: var(--secondary-soft); color: var(--secondary-ink); border: 1px solid #C6D8CE;">
+                → Holds
+              </button>
+            `)}
+            ${listType === "outNow" ? `
+              <button type="button" onclick="jumpToRadar('${existing.source}', 'all', '${s.title.replace(/'/g, "\\'")}')"
+                      class="text-xs font-bold underline underline-offset-4 ml-1 cursor-pointer"
+                      style="color: var(--accent-ink);">
+                View →
+              </button>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      if (IS_VIEW_ONLY) return "";
+
+      return `
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" onclick="moveSequelToLibby('${listType}', ${idx}, 'wishlist')"
+                  class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer"
+                  style="background: var(--gold-soft); color: var(--gold-ink); border: 1px solid var(--note-border);">
+            + Wishlist
+          </button>
+          <button type="button" onclick="moveSequelToLibby('${listType}', ${idx}, 'hold')"
+                  class="text-[11px] font-semibold px-2.5 py-1 rounded-full cursor-pointer"
+                  style="background: var(--secondary-soft); color: var(--secondary-ink); border: 1px solid #C6D8CE;">
+            + Holds
+          </button>
+        </div>
+      `;
+    }
+
+    function renderSequels() {
+      document.getElementById("upcomingSequelsGrid").innerHTML = APP_DATA.upcomingSequels.map((s, idx) => {
+        const d = daysUntil(s.releaseDate);
+        const rightPill = d !== null
+          ? `<span class="text-xs font-bold px-3 py-1 rounded-full shrink-0" style="background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent);">${d > 0 ? d + ' Days' : 'Out Now! 🎉'}</span>`
+          : `<span class="text-xs font-bold px-3 py-1 rounded-full shrink-0" style="background: var(--bg-surface-soft); color: var(--ink-secondary); border: 1px solid var(--border-card);">${s.dateLabel}</span>`;
+
+        return `
+          <article class="app-card app-card-hover p-5 flex flex-col justify-between gap-3.5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="stamp-badge font-bold px-3 py-1 rounded-full"
+                      style="background: var(--gold-soft); color: var(--gold-ink); border: 1px solid var(--gold);">
+                  🗓️ ${s.dateLabel}
+                </span>
+                ${rightPill}
+              </div>
+
+              <div>
+                <h4 class="font-display text-lg sm:text-xl font-bold leading-snug" style="color: var(--ink-primary);">${s.title}</h4>
+                <p class="text-sm font-medium mt-0.5" style="color: var(--ink-secondary);">
+                  ${s.series} · by ${s.author}
+                  ${s.autoListenNarrator ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold inline-block" style="background: var(--secondary-soft); color: var(--secondary-ink);">⭐ Favorite Narrator</span>` : ''}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 text-xs font-medium">
+                <span class="meta-chip px-2.5 py-1">🎙️ ${s.narrator}</span>
+                ${s.hours && s.hours !== 'TBD' ? `<span class="meta-chip px-2.5 py-1">⏱️ ${s.hours}</span>` : ''}
+              </div>
+
+              <p class="text-xs sm:text-[13.5px] leading-relaxed" style="color: var(--ink-secondary);">${s.note}</p>
+            </div>
+
+            <div class="pt-3 divider-rule flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">${renderCategoryChips(s.moods)}</div>
+              ${renderSequelLibbyActions(s, "upcoming", idx)}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.getElementById("outNowSequelsGrid").innerHTML = APP_DATA.outNowSequels.map((s, idx) => `
+        <article class="deck-card p-5 flex flex-col justify-between gap-3.5">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h4 class="font-display text-lg sm:text-xl font-bold leading-snug" style="color: var(--ink-primary);">${s.title}</h4>
+                <p class="text-sm font-medium mt-0.5" style="color: var(--ink-secondary);">
+                  ${s.series} · by ${s.author}
+                  <span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold inline-block" style="background: var(--gold-soft); color: var(--gold-ink);">${s.badge}</span>
+                </p>
+              </div>
+              ${renderMatchPill(s.matchScore)}
+            </div>
+
+            ${renderMetaRow(s.narrator, s.hours, s.gr, "var(--deck-border)")}
+          </div>
+
+          <div class="pt-3 divider-rule flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 flex-wrap">${renderCategoryChips(s.moods)}</div>
+            ${renderSequelLibbyActions(s, "outNow", idx)}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // ==================== TAB 4: LISTENING HISTORY ====================
+    const HISTORY_TIERS = [
+      { id: "all", label: "All" },
+      { id: "top", label: "9–10/10" },
+      { id: "good", label: "7–8/10" },
+      { id: "mid", label: "5–6/10" },
+      { id: "dnf", label: "✕ DNF" }
+    ];
+
+    function matchesHistoryBand(h, bandId) {
+      if (bandId === "all") return true;
+      if (bandId === "dnf") return Boolean(h.isDnf);
+      if (h.isDnf) return false;
+      const s = Number(h.actualScore);
+      if (bandId === "top") return s >= 9;
+      if (bandId === "good") return s >= 7 && s < 9;
+      if (bandId === "mid") return s > 0 && s < 7;
+      return true;
+    }
+
+    function renderActualRatingPills(h) {
+      const pills = [];
+      if (h.isDnf) {
+        const pctPart = h.dnfPercent ? ` · ${h.dnfPercent}%` : "";
+        pills.push(`<span class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0" style="background: var(--btn-dnf-bg); color: var(--btn-dnf-ink); border: 1px solid var(--btn-dnf-border);">✕ DNF${pctPart}</span>`);
+      }
+      if (h.actualScore !== null && h.actualScore !== undefined && h.actualScore !== "") {
+        const ms = matchPillStyle(h.actualScore);
+        pills.push(`<span class="text-xs font-bold px-2.5 py-1 rounded-full shrink-0" style="background: ${ms.bg}; color: ${ms.ink}; border: 1px solid ${ms.border};">${h.actualScore}/10 Actual</span>`);
+      }
+      return pills.join("");
+    }
+
+    function renderHistoryCard(h) {
+      const metaChips = [];
+      if (h.narrator) metaChips.push(`<span class="meta-chip px-2.5 py-1">🎙️ ${h.narrator}</span>`);
+      if (h.hours && Number(h.hours) > 0) metaChips.push(`<span class="meta-chip px-2.5 py-1">⏱️ ${h.hours} hrs</span>`);
+      if (h.gr && h.gr.avg) metaChips.push(`<span class="meta-chip px-2.5 py-1">⭐ ${h.gr.avg.toFixed(2)}★ (${h.gr.p5}% 5★ · ${h.gr.p3}% 3★)</span>`);
+      if (h.dateLabel) metaChips.push(`<span class="meta-chip px-2.5 py-1">🗓️ ${h.dateLabel}</span>`);
+
+      return `
+        <article class="app-card app-card-hover p-5 flex flex-col justify-between gap-3.5">
+          <div class="space-y-3">
+            <!-- Top Row: Title & Author + Match / Actual Pills -->
+            <div class="flex items-start justify-between gap-3 flex-wrap sm:flex-nowrap">
+              <div class="min-w-0">
+                <h4 class="font-display text-lg sm:text-xl font-bold leading-snug" style="color: var(--ink-primary);">${h.title}</h4>
+                <p class="text-sm font-medium mt-0.5" style="color: var(--ink-secondary);">by ${h.author}</p>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
+                ${h.predictedMatch ? renderMatchPill(h.predictedMatch) : ""}
+                ${renderActualRatingPills(h)}
+              </div>
+            </div>
+
+            ${metaChips.length ? `<div class="flex flex-wrap gap-1.5 text-xs font-medium">${metaChips.join("")}</div>` : ""}
+
+            ${h.blurb ? `<p class="text-xs sm:text-[13.5px] leading-relaxed" style="color: var(--ink-secondary);">${h.blurb}</p>` : ""}
+
+            ${h.summary ? `
+              <p class="text-xs sm:text-[13px] leading-snug px-3 py-2 rounded-xl"
+                 style="background: var(--note-bg); border: 1px solid var(--note-border); color: var(--note-ink);">
+                <strong>💭 My take:</strong> ${h.summary}
+              </p>
+            ` : ""}
+          </div>
+
+          <div class="pt-3 divider-rule flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5 flex-wrap">${renderCategoryChips(h.moods)}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function setHistoryTier(tId) {
+      historyTier = tId;
+      historyLimit = 30;
+      syncHistoryControls();
+      renderHistory();
+    }
+
+    function setHistoryMood(mId) {
+      historyMood = mId;
+      historyLimit = 30;
+      syncHistoryControls();
+      renderHistory();
+    }
+
+    function showMoreHistory() {
+      historyLimit += 30;
+      renderHistory();
+    }
+
+    function resetHistoryFilters() {
+      historyTier = "all";
+      historyMood = "all";
+      historyLimit = 30;
+      const s = document.getElementById("historySearch");
+      if (s) s.value = "";
+      const sortEl = document.getElementById("historySort");
+      if (sortEl) sortEl.value = "newest";
+      syncHistoryControls();
+      renderHistory();
+    }
+
+    function syncHistoryControls() {
+      const allHist = APP_DATA.history || [];
+      const tierEl = document.getElementById("historyTierPills");
+      if (tierEl) {
+        tierEl.innerHTML = HISTORY_TIERS.map(t => {
+          const cnt = allHist.filter(h => matchesHistoryBand(h, t.id)).length;
+          return `
+            <button type="button" onclick="setHistoryTier('${t.id}')"
+                    class="pill-filter min-h-[34px] ${historyTier === t.id ? 'active' : ''} px-3 py-1.5 text-xs font-semibold cursor-pointer">
+              ${t.label} (${cnt})
+            </button>
+          `;
+        }).join("");
+      }
+
+      const moodEl = document.getElementById("historyMoodPills");
+      if (moodEl) {
+        moodEl.innerHTML = `
+          <button type="button" onclick="setHistoryMood('all')"
+                  class="pill-filter min-h-[34px] ${historyMood === 'all' ? 'active' : ''} px-3 py-1.5 text-xs font-semibold cursor-pointer">
+            All Categories
+          </button>
+        ` + MOOD_CATEGORIES.map(m => `
+          <button type="button" onclick="setHistoryMood('${m.id}')"
+                  class="pill-filter min-h-[34px] ${historyMood === m.id ? 'active' : ''} px-3 py-1.5 text-xs font-semibold cursor-pointer">
+            ${m.icon} ${m.short}
+          </button>
+        `).join("");
+      }
+    }
+
+    function renderHistory() {
+      const allHist = APP_DATA.history || [];
+      const searchEl = document.getElementById("historySearch");
+      const sortEl = document.getElementById("historySort");
+      const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+      const sort = sortEl ? sortEl.value : "newest";
+
+      let list = allHist.filter(h => {
+        if (!matchesHistoryBand(h, historyTier)) return false;
+        if (historyMood !== "all" && !(h.moods || []).includes(historyMood)) return false;
+        if (q) {
+          const hay = `${h.title} ${h.author} ${h.narrator} ${h.summary} ${h.blurb || ""} ${h.actualScore || ""} ${h.isDnf ? "dnf" : ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sort === "rating") {
+          const sa = a.actualScore !== null && a.actualScore !== undefined ? Number(a.actualScore) : -1;
+          const sb = b.actualScore !== null && b.actualScore !== undefined ? Number(b.actualScore) : -1;
+          return sb - sa;
+        }
+        const da = /^\d{4}-\d{2}-\d{2}$/.test(a.dateRaw || "") ? a.dateRaw : "";
+        const db = /^\d{4}-\d{2}-\d{2}$/.test(b.dateRaw || "") ? b.dateRaw : "";
+        if (sort === "oldest") {
+          if (!da && !db) return 0;
+          if (!da) return 1;
+          if (!db) return -1;
+          return da.localeCompare(db);
+        }
+        if (!da && !db) return 0;
+        if (!da) return 1;
+        if (!db) return -1;
+        return db.localeCompare(da);
+      });
+
+      const shown = list.slice(0, historyLimit);
+      const countEl = document.getElementById("historyResultCount");
+      if (countEl) {
+        countEl.textContent = list.length > shown.length
+          ? `Showing ${shown.length} of ${list.length}`
+          : `Showing ${list.length} of ${allHist.length}`;
+      }
+
+      const grid = document.getElementById("historyGrid");
+      const moreWrap = document.getElementById("historyMoreWrap");
+      if (!grid) return;
+
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="app-card p-10 text-center md:col-span-2 space-y-2">
+            <div class="text-3xl">📖</div>
+            <p class="font-display text-lg font-bold" style="color: var(--ink-primary);">No history entries match those filters</p>
+            <p class="text-xs" style="color: var(--ink-muted);">Try clearing a rating, category, or search filter.</p>
+            <button type="button" onclick="resetHistoryFilters()" class="mt-2 min-h-[40px] px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer" style="background: var(--accent); color: #fff;">Reset Filters</button>
+          </div>
+        `;
+        if (moreWrap) moreWrap.classList.add("hidden");
+        return;
+      }
+
+      grid.innerHTML = shown.map(renderHistoryCard).join("");
+      if (moreWrap) {
+        moreWrap.classList.toggle("hidden", shown.length >= list.length);
+      }
+    }
+
+    // ==================== DARK MODE (COZY MIDNIGHT BOOKSHOP) ====================
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) {
+        btn.textContent = isDark ? "☀️" : "🌙";
+        btn.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+      }
+      try { localStorage.setItem("shelf_theme", isDark ? "dark" : "light"); } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    }
+
+    // ==================== APPS SCRIPT DATA LOADER ====================
+    function buildCuratedIndex() {
+      const idx = {};
+      [...(INITIAL_DATA.books || []), ...(INITIAL_DATA.freshPicks || [])].forEach(b => {
+        if (b && b.title) idx[b.title.trim().toLowerCase()] = b;
+      });
+      return idx;
+    }
+
+    function cleanSheetBlurb(raw) {
+      let s = String(raw || "").trim();
+      s = s.replace(/^\d\.\d{1,2}★\s*(?:\([^)]*\))?\s*[;:–—-]?\s*/, "");
+      s = s.replace(/,?\s*Row\s+\d+/gi, "");
+      if (!s) return "";
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
+    function mergeLiveBook(liveBook, curatedIdx) {
+      const key = (liveBook.title || "").trim().toLowerCase();
+      const cur = curatedIdx[key];
+      if (!cur) {
+        const rawNote = String(liveBook.note || "").trim();
+        return {
+          ...liveBook,
+          why: cleanSheetBlurb(liveBook.why || ""),
+          note: /^Release:/i.test(rawNote) ? rawNote : ""
+        };
+      }
+      const isHold = (liveBook.source || cur.source) === "hold";
+      return {
+        ...cur,
+        id: liveBook.id || cur.id,
+        source: liveBook.source || cur.source,
+        order: liveBook.order !== undefined ? liveBook.order : cur.order,
+        freshCategory: cur.freshCategory || liveBook.freshCategory,
+        confidence: (cur.source === "fresh" && cur.confidence) ? cur.confidence : (liveBook.confidence || cur.confidence),
+        library: isHold ? "Active Hold" : (liveBook.library || cur.library),
+        gr: (cur.gr && cur.gr.avg) ? cur.gr : liveBook.gr,
+        audio: (cur.audio && cur.audio.narrator) ? cur.audio : liveBook.audio,
+        why: cur.why || cleanSheetBlurb(liveBook.why || ""),
+        note: cur.note !== undefined ? cur.note : "",
+        holdAction: isHold ? (cur.holdAction || liveBook.holdAction || "") : "",
+        recBy: cur.recBy !== undefined ? cur.recBy : (liveBook.recBy || ""),
+        moods: (cur.moods && cur.moods.length) ? cur.moods : (liveBook.moods || ["warm"])
+      };
+    }
+
+    function normalizeLiveHistoryItem(lh) {
+      if (lh.actualScore !== undefined || lh.isDnf !== undefined) return lh;
+      const tier = lh.myRating || "";
+      const isDnf = tier === "DNF";
+      let actual = null;
+      if (!isDnf) {
+        const sr = parseFloat(lh.storyRating);
+        if (sr > 0) actual = sr * 2;
+        else actual = { "All-Timer": 10, "Loved": 9, "Solid Listen": 8, "Meh": 6 }[tier] || null;
+      }
+      return {
+        ...lh,
+        isDnf: isDnf,
+        dnfPercent: lh.dnfPercent || null,
+        actualScore: actual
+      };
+    }
+
+    function mergeLiveHistory(liveHistory) {
+      const seed = INITIAL_DATA.history || [];
+      if (!Array.isArray(liveHistory) || !liveHistory.length) return seed;
+      const byTitle = {};
+      seed.forEach(h => {
+        if (h && h.title) byTitle[h.title.trim().toLowerCase()] = h;
+      });
+      const merged = [];
+      const seen = new Set();
+      liveHistory.forEach(rawItem => {
+        if (!rawItem || !rawItem.title) return;
+        const lh = normalizeLiveHistoryItem(rawItem);
+        const k = lh.title.trim().toLowerCase();
+        if (seen.has(k)) return;
+        seen.add(k);
+        const cur = byTitle[k];
+        if (cur && lh.source !== "Shelf App") {
+          merged.push(cur);
+        } else if (cur) {
+          merged.push({ ...cur, ...lh, moods: (cur.moods && cur.moods.length) ? cur.moods : lh.moods });
+        } else {
+          merged.push(lh);
+        }
+      });
+      seed.forEach(sh => {
+        const k = (sh.title || "").trim().toLowerCase();
+        if (k && !seen.has(k)) {
+          seen.add(k);
+          merged.push(sh);
+        }
+      });
+      return merged;
+    }
+
+    function normalizeHeroBook(b, curatedIdx) {
+      if (!b || !b.title || b.empty === true) return null;
+      const cur = curatedIdx ? curatedIdx[b.title.trim().toLowerCase()] : null;
+      const rawNarrator = b.narrator || (b.audio && b.audio.narrator) || (cur && cur.audio && cur.audio.narrator) || "TBD";
+      const rawHours = (b.hours !== undefined && b.hours !== null && b.hours !== "")
+        ? b.hours
+        : ((b.audio && b.audio.hours) || (cur && cur.audio && cur.audio.hours) || 0);
+      const rawMatch = b.matchScore || (b.confidence !== undefined ? String(b.confidence) : "") || (cur && cur.confidence ? String(cur.confidence) : "");
+      const rawBlurb = b.blurb || b.why || (cur && cur.why) || "";
+      return {
+        title: b.title,
+        author: b.author || (cur && cur.author) || "",
+        matchScore: rawMatch,
+        highlightTag: b.highlightTag || ((b.recBy && b.recBy !== "2026 Sequel") ? ("Rec by " + b.recBy) : ""),
+        narrator: rawNarrator,
+        hours: rawHours,
+        gr: (b.gr && b.gr.avg) ? b.gr : (cur && cur.gr ? cur.gr : { avg: 0, p5: 0, p4: 0, p3: 0, count: "" }),
+        blurb: cleanSheetBlurb(rawBlurb),
+        note: b.note !== undefined ? b.note : ((cur && cur.note) || ""),
+        moods: (b.moods && b.moods.length) ? b.moods : ((cur && cur.moods && cur.moods.length) ? cur.moods : ["warm"])
+      };
+    }
+
+    function normalizeOnDeckList(raw, curatedIdx) {
+      const arr = Array.isArray(raw) ? raw : (raw && raw.title ? [raw] : []);
+      const seen = new Set();
+      const out = [];
+      arr.forEach(item => {
+        const nb = normalizeHeroBook(item, curatedIdx);
+        if (!nb) return;
+        const k = nb.title.trim().toLowerCase();
+        if (!seen.has(k)) {
+          seen.add(k);
+          out.push(nb);
+        }
+      });
+      return out;
+    }
+
+    function loadDashboardData() {
+      const syncEl = document.getElementById("syncLabel");
+      if (syncEl) syncEl.textContent = "Syncing with Google Sheets...";
+      apiLoadError = "";
+      fetch(API_URL + "?api=1", { redirect: "follow" })
+        .then(function (resp) { return resp.text(); })
+        .then(function (text) {
+          let liveData;
+          try { liveData = JSON.parse(text); } catch (e) {
+            throw new Error("Waiting for Apps Script API update — paste Audiobook Shelf API.gs.txt, set your passphrase, and redeploy once.");
+          }
+          if (!liveData || liveData.error) {
+            throw new Error((liveData && liveData.error) ? liveData.error : "Invalid data returned from Sheet.");
+          }
+          isInitialLiveSync = false;
+          const curatedIdx = buildCuratedIndex();
+          const liveLoggedTitles = new Set(
+            (Array.isArray(liveData.history) ? liveData.history : [])
+              .map(h => (h && h.title ? h.title.trim().toLowerCase() : ""))
+              .filter(Boolean)
+          );
+          const hasExplicitEmpty = Boolean(liveData.current && liveData.current.empty === true);
+          let resolvedCurrent = hasExplicitEmpty ? null : normalizeHeroBook(liveData.current, curatedIdx);
+          let resolvedOnDeck = normalizeOnDeckList(liveData.onDeck, curatedIdx)
+            .filter(b => !liveLoggedTitles.has(b.title.trim().toLowerCase()));
+          if (resolvedCurrent && liveLoggedTitles.has(resolvedCurrent.title.trim().toLowerCase())) {
+            resolvedCurrent = resolvedOnDeck.length ? resolvedOnDeck.shift() : null;
+          }
+          if (resolvedCurrent && resolvedCurrent.title) {
+            const curLow = resolvedCurrent.title.trim().toLowerCase();
+            resolvedOnDeck = resolvedOnDeck.filter(b => b.title.trim().toLowerCase() !== curLow);
+          }
+
+          const rawStats = liveData.stats || INITIAL_DATA.stats;
+          const resolvedLogged = (rawStats.estimatedFinished !== undefined)
+            ? rawStats.estimatedFinished
+            : (rawStats.logged || 0);
+
+          APP_DATA = {
+            stats: { ...rawStats, logged: resolvedLogged },
+            current: resolvedCurrent,
+            onDeck: resolvedOnDeck,
+            books: Array.isArray(liveData.books) ? liveData.books : [],
+            freshPicks: Array.isArray(liveData.freshPicks) ? liveData.freshPicks : [],
+            upcomingSequels: Array.isArray(liveData.upcomingSequels) ? liveData.upcomingSequels : [],
+            outNowSequels: Array.isArray(liveData.outNowSequels) ? liveData.outNowSequels : [],
+            history: Array.isArray(liveData.history) ? liveData.history.map(normalizeLiveHistoryItem) : []
+          };
+          renderAll();
+        })
+        .catch(function (err) {
+          isInitialLiveSync = false;
+          apiLoadError = err && err.message ? err.message : "Could not load shelf data.";
+          if (syncEl) syncEl.textContent = "Sync pending";
+          renderAll();
+        });
+    }
+
+    function updateLiveCounts() {
+      const totalLibby = APP_DATA.books.length;
+      const holdsCount = APP_DATA.books.filter(b => b.source === "hold").length;
+      const wishlistCount = APP_DATA.books.filter(b => b.source === "wishlist").length;
+      const loggedCount = APP_DATA.stats.logged;
+      const historyCount = (APP_DATA.history || []).length;
+
+      document.getElementById("syncLabel").textContent = `${loggedCount} listened · ${totalLibby} in Libby`;
+      document.getElementById("navRadarCount").textContent = `(${totalLibby})`;
+      document.getElementById("mnavRadarLabel").textContent = `Libby (${totalLibby})`;
+      const navHist = document.getElementById("navHistoryCount");
+      if (navHist) navHist.textContent = `(${historyCount})`;
+      document.getElementById("statLogged").textContent = loggedCount;
+      document.getElementById("statWishlist").textContent = wishlistCount;
+      document.getElementById("statHolds").textContent = holdsCount;
+      const seqCount = (APP_DATA.upcomingSequels || []).length;
+      const statSeq = document.getElementById("statSequels");
+      if (statSeq) statSeq.textContent = seqCount;
+      const navSeq = document.getElementById("navSequelsCount");
+      if (navSeq) navSeq.textContent = seqCount ? `(${seqCount})` : "";
+      document.getElementById("srcBtnAll").textContent = `All (${totalLibby})`;
+      document.getElementById("srcBtnHold").textContent = `📌 Holds (${holdsCount})`;
+      document.getElementById("srcBtnWishlist").textContent = `💛 Wishlist (${wishlistCount})`;
+    }
+
+    function renderAll() {
+      updateLiveCounts();
+      renderHero();
+      renderMoodPicker();
+      syncRadarControls();
+      renderRadar();
+      renderSequels();
+      syncHistoryControls();
+      renderHistory();
+    }
+
+    // ==================== BOOT ====================
+    (function init() {
+      let savedTheme = "light";
+      try { savedTheme = localStorage.getItem("shelf_theme") || "light"; } catch (e) {}
+      applyTheme(savedTheme);
+      updateEditLockUI();
+      isInitialLiveSync = true;
+      renderAll();
+      loadDashboardData();
+    })();
+  </script>
+  <!-- ==================== EDIT MODE UNLOCK MODAL (STATIC, NO ANIMATIONS) ==================== -->
+  <div id="editLockModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+       style="background: rgba(24, 18, 14, 0.55);" onclick="if (event.target === this) closeEditLockModal();">
+    <div class="app-card w-full max-w-sm p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="editModalTitle" class="font-display text-xl font-bold" style="color: var(--ink-primary);">Unlock Edit Mode</h3>
+          <p id="editModalDesc" class="text-xs sm:text-sm mt-1" style="color: var(--ink-secondary);">
+            Enter your private passphrase once — this device will remember it automatically.
+          </p>
+        </div>
+        <button type="button" onclick="closeEditLockModal()" class="text-sm font-bold px-2 py-1 cursor-pointer" style="color: var(--ink-muted);">✕</button>
+      </div>
+
+      <div id="editUnlockForm" class="space-y-3">
+        <input id="editPassphraseInput" type="password" autocomplete="current-password" placeholder="Enter passphrase..."
+               onkeydown="if (event.key === 'Enter') submitEditUnlock();"
+               class="w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none"
+               style="background: var(--bg-surface-soft); border-color: var(--border-strong); color: var(--ink-primary);" />
+        <p id="editModalError" class="hidden text-xs font-semibold" style="color: var(--dnf-ink);"></p>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" onclick="closeEditLockModal()"
+                  class="px-4 py-2 rounded-full text-xs font-semibold cursor-pointer border"
+                  style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-secondary);">
+            Cancel
+          </button>
+          <button type="button" id="editUnlockSubmitBtn" onclick="submitEditUnlock()"
+                  class="px-4 py-2 rounded-full text-xs font-bold cursor-pointer"
+                  style="background: var(--btn-complete-active); color: #FFFFFF;">
+            🔓 Unlock
+          </button>
+        </div>
+      </div>
+
+      <div id="editUnlockedPanel" class="hidden space-y-3">
+        <p class="text-xs sm:text-sm" style="color: var(--ink-secondary);">
+          Edit Mode is active on this device. Friends opening this same URL will still see View-Only mode.
+        </p>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" onclick="closeEditLockModal()"
+                  class="px-4 py-2 rounded-full text-xs font-semibold cursor-pointer border"
+                  style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-secondary);">
+            Keep Unlocked
+          </button>
+          <button type="button" onclick="lockEditMode()"
+                  class="px-4 py-2 rounded-full text-xs font-bold cursor-pointer"
+                  style="background: var(--btn-dnf-active); color: #FFFFFF;">
+            🔒 Lock (View-Only)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
