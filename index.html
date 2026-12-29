@@ -505,34 +505,23 @@
           </div>
         </div>
 
-        <!-- Match Score + Library + Sort + Count -->
+        <!-- Match Score Filter + Count -->
         <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 divider-rule">
           <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <select id="filterVerdict" onchange="renderRadar()"
                     class="min-h-[38px] text-xs font-semibold px-3 py-1.5 rounded-full border outline-none cursor-pointer flex-1 sm:flex-none"
                     style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-primary);">
               <option value="all">All Match Scores</option>
-              <option value="top">9–10/10 · Top Picks</option>
-              <option value="strong">7–8/10 · Strong Match</option>
-              <option value="mood">6/10 · Mood Reads</option>
-              <option value="low">≤5/10 · Likely Skip</option>
-            </select>
-
-            <select id="filterSort" onchange="renderRadar()"
-                    class="min-h-[38px] text-xs font-semibold px-3 py-1.5 rounded-full border outline-none cursor-pointer flex-1 sm:flex-none"
-                    style="background: var(--bg-surface); border-color: var(--border-card); color: var(--ink-primary);">
-              <option value="confidence">Sort: Match Score ↓</option>
-              <option value="gr">Sort: Goodreads ★ ↓</option>
-              <option value="p5">Sort: Highest 5★ % ↓</option>
-              <option value="p3">Sort: Lowest 3★ % ↑</option>
-              <option value="runtime">Sort: Shortest Runtime ↑</option>
-              <option value="order">Sort: Sheet Order</option>
+              <option value="top">9–10/10 · Top Matches</option>
+              <option value="strong">7–8/10 · Strong Matches</option>
+              <option value="mood">6/10 · Mixed Match</option>
+              <option value="low">≤5/10 · Low Match</option>
             </select>
           </div>
 
           <div class="flex items-center justify-between sm:justify-end gap-3 text-xs w-full sm:w-auto">
             <span id="radarResultCount" class="font-bold" style="color: var(--ink-secondary);">Showing books</span>
-            <button onclick="resetRadarFilters()" class="underline underline-offset-4 font-semibold cursor-pointer" style="color: var(--accent-ink);">
+            <button onclick="resetRadarFilters()" class="underline underline-offset-4 font-semibold cursor-pointer" style="color: var(--nav-active-ink);">
               Reset
             </button>
           </div>
@@ -1767,8 +1756,6 @@
       if (searchEl) searchEl.value = "";
       const verdictEl = document.getElementById("filterVerdict");
       if (verdictEl) verdictEl.value = "all";
-      const sortEl = document.getElementById("filterSort");
-      if (sortEl) sortEl.value = "confidence";
       renderMoodPicker();
       syncRadarControls();
       renderRadar();
@@ -1795,11 +1782,9 @@
     function getFilteredRadarList() {
       const searchEl = document.getElementById("radarSearch");
       const verdictEl = document.getElementById("filterVerdict");
-      const sortEl = document.getElementById("filterSort");
 
       const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
       const tier = verdictEl ? verdictEl.value : "all";
-      const sort = sortEl ? sortEl.value : "confidence";
 
       const pool = getRadarPool(radarSource);
       const list = pool.filter(b => {
@@ -1812,14 +1797,7 @@
         return true;
       });
 
-      list.sort((a, b) => {
-        if (sort === "confidence") return (b.confidence || 0) - (a.confidence || 0) || ((b.gr && b.gr.p5) || 0) - ((a.gr && a.gr.p5) || 0);
-        if (sort === "gr") return ((b.gr && b.gr.avg) || 0) - ((a.gr && a.gr.avg) || 0);
-        if (sort === "p5") return ((b.gr && b.gr.p5) || 0) - ((a.gr && a.gr.p5) || 0);
-        if (sort === "p3") return ((a.gr && a.gr.p3) || 99) - ((b.gr && b.gr.p3) || 99);
-        if (sort === "runtime") return ((a.audio && a.audio.hours) || 99) - ((b.audio && b.audio.hours) || 99);
-        return (a.source === b.source ? (a.order || 0) - (b.order || 0) : (a.source === "hold" ? -1 : 1));
-      });
+      list.sort((a, b) => (b.confidence || 0) - (a.confidence || 0) || ((b.gr && b.gr.p5) || 0) - ((a.gr && a.gr.p5) || 0));
 
       return list;
     }
